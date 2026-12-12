@@ -30,7 +30,16 @@ TRAINING_DEFAULTS: Dict[str, Any] = {
     "max_epochs": 20,
     "patience": 5,
     "batch_size_default": 64,
-    "batch_size_high_dim": 16,  # For C >= 100 (ECL C=321, Solar C=137) on T4 16 GB
+    "batch_size_by_dataset": {
+        "etth1": 64,
+        "etth2": 64,
+        "ettm1": 64,
+        "ettm2": 64,
+        "weather": 64,
+        "metropt3": 64,
+        "solar": 32,
+        "electricity": 16,
+    },
     "grad_clip": 1.0,
     "num_workers": 0,
     "best_selection": "min_val_mse_sample_weighted",

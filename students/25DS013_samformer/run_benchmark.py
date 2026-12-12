@@ -5,12 +5,13 @@ Benchmark runner for SAMformer (STU-004, SPEC-009 & SPEC-010).
 Requirements:
   - Load data via build_student_dataloaders() and model via build_student_model().
   - Follow SPEC-009 §2 T4 training defaults (MSELoss, FP32, patience=5 on sample-weighted
-    val_mse, restore best state in CPU RAM via copy.deepcopy, batch_size=16/32 on ECL/Solar).
+    val_mse; locked batch_size: 64 on ETT/Weather/MetroPT-3, 32 on solar, 16 on electricity).
   - Manage runs with RunConfig and RunManager (src.experiment), recording
     baseline_repo_url and baseline_repo_commit.
   - Evaluate test batches with WeightedMetricAccumulator (src.utils.metrics) to
     populate error_quantiles, per_channel, horizon_profile, and window_error_stats.
-  - Do not save .pt checkpoints and do not emit plot files.
+  - Save best .pt checkpoints to your Google Drive folder if desired; never commit
+    .pt/.pth checkpoints or plot files into Git experiments/ run directories.
 """
 
 from __future__ import annotations

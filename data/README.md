@@ -101,5 +101,5 @@ Read these implementation pitfalls carefully when writing `dataset_pipeline.py` 
 5. **DataLoader & T4 VRAM rules:**
    - `val_loader` and `test_loader` **must** use `shuffle=False` and `drop_last=False`.
    - `train_loader` **must** use `shuffle=True`, `drop_last = (len(train_ds) >= batch_size)`, and `generator = make_torch_generator(seed)`.
-   - On high-dimensional datasets (`electricity` $C=321$, `solar` $C=137$), set `batch_size=16` or `32` to stay within 16 GB T4 VRAM and log the exact value in `config.json -> hyperparams`.
+   - Locked T4 batch sizes across all models: `batch_size=64` on `etth1`, `etth2`, `ettm1`, `ettm2`, `weather`, `metropt3`; **`batch_size=32`** on `solar` ($C=137$); **`batch_size=16`** on `electricity` ($C=321$). Log the exact value in `config.json -> hyperparams`.
 6. **Do not modify `data_manifest.json`** in contributor pull requests.

@@ -33,8 +33,8 @@ Each contributor clones their assigned upstream repository at its exact pinned c
 
 - `exp_group`: `baseline_v1` (use `dev_<student_id>` with `is_official=False` for debugging or failed/OOM triage).
 - Lookback $L = 96$, horizons $H \in \{96, 336, 720\}$, seeds `{2026, 2027, 2028}`.
-- Follow the shared T4 training defaults in `SPEC-009 §2` (`MSELoss`, `FP32`, `patience=5`, in-memory best-state restoration via `copy.deepcopy`, `batch_size=64` default and `16`/`32` on `electricity` & `solar` to fit 16 GB T4 VRAM).
-- Do not save `.pt`/`.pth` checkpoints and do not export plot/figure files into run directories.
+- Follow the shared T4 training defaults in `SPEC-009 §2` (`MSELoss`, `FP32`, `patience=5`, locked `batch_size`: `64` on ETT/Weather/MetroPT-3, `32` on `solar`, `16` on `electricity`).
+- Save best `.pt` checkpoints and Colab notebooks to your shared Google Drive folder if desired for inspection; **never** commit `.pt`/`.pth` checkpoints or plot/figure files into GitHub `experiments/` run directories.
 
 | Milestone | Datasets | Horizons ($H$) | Runs / Model | Purpose |
 | :--- | :--- | :---: | :---: | :--- |

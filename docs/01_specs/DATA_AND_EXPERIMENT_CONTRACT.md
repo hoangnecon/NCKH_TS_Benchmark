@@ -66,8 +66,8 @@ Exact preprocessing rules (checked during submission evaluation):
   - **Loss:** `MSELoss` on standardized (`z`-scored) targets.
   - **Precision:** `FP32` (if `bfloat16`/`float16` autocast is ever used in ablation, log `"precision"` explicitly in `hyperparams`).
   - **Optimizer & regularization:** `AdamW`, `max_epochs = 20`, early stopping `patience = 5` on exact **sample-weighted** `val_mse`, `grad_clip = 1.0`.
-  - **Batch size:** `64` by default; reduce to `16` or `32` on high-dimensional datasets ($C \ge 100$: `electricity`, `solar`) so all models fit within 16 GB T4 VRAM, and log the exact value in `hyperparams`.
-  - **In-memory best-state restoration:** Because `.pt` disk checkpoints are disabled by default, keep the lowest-`val_mse` state in CPU RAM (`copy.deepcopy({k: v.detach().cpu() for k, v in model.state_dict().items()})`) and restore it prior to test evaluation.
+  - **Batch size (strictly locked per dataset across all models for fair T4 comparison):** `64` for `etth1`, `etth2`, `ettm1`, `ettm2`, `weather`, `metropt3` ($C \le 21$); **`32`** for `solar` ($C = 137$); **`16`** for `electricity` ($C = 321$). Log the exact value in `config.json -> hyperparams`.
+  - **Best-state restoration & checkpoint storage:** Restore the lowest-`val_mse` weights prior to test evaluation (either via CPU RAM `copy.deepcopy` or a `.pt` checkpoint saved to your Google Drive workspace). **Never** commit `.pt`/`.pth` checkpoints into GitHub PRs or place them inside `experiments/baseline_v1/` run directories.
   - **Documented model-specific requirements:**
     - `SAMformer`: requires the 2-step `SAM` wrapper from upstream `utils/sam.py` (log `rho` in `hyperparams`).
     - `ModernTCN`: verify upstream compatibility fixes (e.g., `fuse_bn` / `structural_reparam` and unused multi-scale layers) and document them in `REPORT.md`.
@@ -108,8 +108,7 @@ experiments/
 ```
 
 Storage policy:
-- Do not write `.pt`/`.pth`/`.ckpt` files into run directories.
-- Do not write figure files (`.png`, `.pdf`, `.jpg`, `.svg`) inside run directories; plots are generated downstream from aggregated logs.
+- **Git repository (`experiments/`):** Never commit `.pt`/`.pth`/`.ckpt` files or figure files (`.png`, `.pdf`, `.jpg`, `.svg`) inside run directories; plots are generated downstream from aggregated logs. Save best model weights (`.pt`) to your Google Drive workspace outside Git so reviewers can inspect or re-evaluate them directly.
 
 ---
 
