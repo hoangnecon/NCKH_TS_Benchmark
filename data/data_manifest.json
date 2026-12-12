@@ -1,0 +1,259 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-12T17:25:00Z",
+  "data_dir": "data",
+  "audit_seq_len": 96,
+  "core_panel_registered": [
+    "etth1",
+    "etth2",
+    "ettm1",
+    "ettm2",
+    "weather",
+    "electricity",
+    "metropt3",
+    "solar"
+  ],
+  "core_panel_verified": [
+    "etth1",
+    "etth2",
+    "ettm1",
+    "ettm2",
+    "weather",
+    "electricity",
+    "metropt3",
+    "solar"
+  ],
+  "datasets": {
+    "etth1": {
+      "dataset_key": "etth1",
+      "canonical_name": "ETTh1",
+      "tier": "core",
+      "freq": "1h",
+      "domain": "energy_transformer",
+      "file_name": "ETTh1.csv",
+      "size_bytes": 2589657,
+      "sha256": "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066",
+      "rows": 17420,
+      "c_in": 7,
+      "columns": [
+        "HUFL",
+        "HULL",
+        "MUFL",
+        "MULL",
+        "LUFL",
+        "LULL",
+        "OT"
+      ],
+      "nan_count_before_fill": 0,
+      "split_type": "ett_hour",
+      "distribution_audit": {
+        "split_type": "ett_hour",
+        "rows": 17420,
+        "c_in": 7,
+        "nan_count_before_fill": 0,
+        "split_rows": {
+          "train": 8640,
+          "val": 2880,
+          "test": 2880
+        },
+        "shift_train_to_val": {
+          "mean_abs_delta_z": 0.2744,
+          "mean_std_ratio": 1.1429,
+          "ks_mean": 0.1554,
+          "wasserstein_mean": 0.3351
+        },
+        "shift_train_to_test": {
+          "mean_abs_delta_z": 0.4331,
+          "mean_std_ratio": 0.7845,
+          "ks_mean": 0.2948,
+          "wasserstein_mean": 0.5483
+        },
+        "signal_profile": {
+          "skew_abs_mean": 0.9477,
+          "excess_kurtosis_mean": 1.4116,
+          "spike_pct_gt3z_train": 1.0169,
+          "spike_pct_gt3z_test": 1.9544,
+          "zero_pct_raw": 0.9964,
+          "adf_stationary_5pct_ratio": 1.0,
+          "spectral_entropy_mean": 0.4316,
+          "mean_abs_cross_corr": 0.311
+        }
+      },
+      "source_url": "https://huggingface.co/datasets/thuml/Time-Series-Library/resolve/main/ETT-small/ETTh1.csv"
+    },
+    "etth2": {
+      "dataset_key": "etth2",
+      "canonical_name": "ETTh2",
+      "tier": "core",
+      "freq": "1h",
+      "domain": "energy_transformer",
+      "file_name": "ETTh2.csv",
+      "size_bytes": 2417960,
+      "sha256": "a3dc2c597b9218c7ce1cd55eb77b283fd459a1d09d753063f944967dd6b9218b",
+      "rows": 17420,
+      "c_in": 7,
+      "columns": [
+        "HUFL",
+        "HULL",
+        "MUFL",
+        "MULL",
+        "LUFL",
+        "LULL",
+        "OT"
+      ],
+      "nan_count_before_fill": 0,
+      "split_type": "ett_hour",
+      "distribution_audit": {
+        "split_type": "ett_hour",
+        "rows": 17420,
+        "c_in": 7,
+        "nan_count_before_fill": 0,
+        "split_rows": {
+          "train": 8640,
+          "val": 2880,
+          "test": 2880
+        },
+        "shift_train_to_val": {
+          "mean_abs_delta_z": 0.7531,
+          "mean_std_ratio": 0.7586,
+          "ks_mean": 0.4062,
+          "wasserstein_mean": 0.8149
+        },
+        "shift_train_to_test": {
+          "mean_abs_delta_z": 1.2949,
+          "mean_std_ratio": 0.5879,
+          "ks_mean": 0.5787,
+          "wasserstein_mean": 1.3632
+        },
+        "signal_profile": {
+          "skew_abs_mean": 0.9974,
+          "excess_kurtosis_mean": 3.0406,
+          "spike_pct_gt3z_train": 1.8684,
+          "spike_pct_gt3z_test": 6.5228,
+          "zero_pct_raw": 9.7933,
+          "adf_stationary_5pct_ratio": 1.0,
+          "spectral_entropy_mean": 0.4042,
+          "mean_abs_cross_corr": 0.3488
+        }
+      },
+      "source_url": "https://huggingface.co/datasets/thuml/Time-Series-Library/resolve/main/ETT-small/ETTh2.csv"
+    },
+    "ettm1": {
+      "dataset_key": "ettm1",
+      "canonical_name": "ETTm1",
+      "tier": "core",
+      "freq": "15min",
+      "domain": "energy_transformer",
+      "file_name": "ETTm1.csv",
+      "size_bytes": 10360719,
+      "sha256": "6ce1759b1a18e3328421d5d75fadcb316c449fcd7cec32820c8dafda71986c9e",
+      "rows": 69680,
+      "c_in": 7,
+      "columns": [
+        "HUFL",
+        "HULL",
+        "MUFL",
+        "MULL",
+        "LUFL",
+        "LULL",
+        "OT"
+      ],
+      "nan_count_before_fill": 0,
+      "split_type": "ett_minute",
+      "source_url": "https://huggingface.co/datasets/thuml/Time-Series-Library/resolve/main/ETT-small/ETTm1.csv"
+    },
+    "ettm2": {
+      "dataset_key": "ettm2",
+      "canonical_name": "ETTm2",
+      "tier": "core",
+      "freq": "15min",
+      "domain": "energy_transformer",
+      "file_name": "ETTm2.csv",
+      "size_bytes": 9677236,
+      "sha256": "db973ca252c6410a30d0469b13d696cf919648d0f3fd588c60f03fdbdbadd1fd",
+      "rows": 69680,
+      "c_in": 7,
+      "columns": [
+        "HUFL",
+        "HULL",
+        "MUFL",
+        "MULL",
+        "LUFL",
+        "LULL",
+        "OT"
+      ],
+      "nan_count_before_fill": 0,
+      "split_type": "ett_minute",
+      "source_url": "https://huggingface.co/datasets/thuml/Time-Series-Library/resolve/main/ETT-small/ETTm2.csv"
+    },
+    "weather": {
+      "dataset_key": "weather",
+      "canonical_name": "Weather",
+      "tier": "core",
+      "freq": "10min",
+      "domain": "meteorology",
+      "file_name": "weather.csv",
+      "size_bytes": 7235425,
+      "sha256": "34ee981d07313e51da2a50bb600072c8ae4a69cb4b0651f4cb93a069d7a2ba63",
+      "rows": 52696,
+      "c_in": 21,
+      "nan_count_before_fill": 0,
+      "split_type": "custom_70_10_20",
+      "source_url": "https://huggingface.co/datasets/thuml/Time-Series-Library/resolve/main/weather/weather.csv"
+    },
+    "electricity": {
+      "dataset_key": "electricity",
+      "canonical_name": "ECL",
+      "tier": "core",
+      "freq": "1h",
+      "domain": "energy_load",
+      "file_name": "electricity.csv",
+      "size_bytes": 95581762,
+      "sha256": "7e45845d54c5219bad0ae6bc1b5316cf8ff9cead5d33fa998a5a51c2e4a497ad",
+      "rows": 26304,
+      "c_in": 321,
+      "nan_count_before_fill": 0,
+      "split_type": "custom_70_10_20",
+      "source_url": "https://huggingface.co/datasets/thuml/Time-Series-Library/resolve/main/electricity/electricity.csv"
+    },
+    "metropt3": {
+      "dataset_key": "metropt3",
+      "canonical_name": "MetroPT-3",
+      "tier": "core",
+      "freq": "5min",
+      "domain": "industrial_pdm",
+      "file_name": "metropt3_5min.csv",
+      "size_bytes": 1881116,
+      "sha256": "fc65fdaeac4f2c0ae207091f499ffb8d7bfe6754b6f3faf12e4837f972c00c1b",
+      "rows": 17809,
+      "c_in": 6,
+      "columns": [
+        "TP2",
+        "TP3",
+        "H1",
+        "DV_pressure",
+        "Oil_temperature",
+        "Motor_current"
+      ],
+      "nan_count_before_fill": 18282,
+      "split_type": "custom_70_10_20",
+      "source_url": "https://huggingface.co/datasets/Real-TSF/TIME-ProcessedCSV/resolve/main/MetroPT-3/5T/item0.csv"
+    },
+    "solar": {
+      "dataset_key": "solar",
+      "canonical_name": "Solar-Energy",
+      "tier": "core",
+      "freq": "10min",
+      "domain": "renewable_solar",
+      "file_name": "solar_AL.txt",
+      "size_bytes": 180018000,
+      "sha256": "230327ef72d2abb387939d4a35d6fd34f1066071bc7c40ce7ecf5531a0122ac2",
+      "rows": 52560,
+      "c_in": 137,
+      "nan_count_before_fill": 0,
+      "split_type": "custom_70_10_20",
+      "source_url": "https://raw.githubusercontent.com/laiguokun/multivariate-time-series-data/master/solar-energy/solar_AL.txt.gz",
+      "mirror_url": "https://huggingface.co/datasets/pkr7098/time-series-forecasting-datasets/resolve/main/solar_AL.txt"
+    }
+  }
+}

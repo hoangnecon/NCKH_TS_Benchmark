@@ -1,0 +1,30 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.venv/
+env/
+venv/
+tmp/
+
+# Upstream baseline clones (contributors clone locally at the pinned commit)
+baselines/
+
+# Raw dataset files (downloaded locally or on GPU runtime; never committed)
+data/*.csv
+data/*.txt
+data/*.npz
+data/*.parquet
+data/*.zip
+
+# Disallowed run artifacts (checkpoints, temporary atomic writes, figures)
+experiments/**/*.pt
+experiments/**/*.pth
+experiments/**/*.ckpt
+experiments/**/*.tmp
+experiments/**/*.png
+experiments/**/*.pdf
+experiments/**/*.jpg
+experiments/**/*.jpeg
+experiments/**/*.svg
