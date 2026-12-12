@@ -45,7 +45,7 @@ Each contributor clones their assigned upstream repository at its exact pinned c
 
 ## 3. Workspace Structure and Required Files
 
-Contributors modify only `students/<student_id>_<model>/` and write logs under `experiments/baseline_v1/<dataset>/<model>/`. Do not modify `src/`, `scripts/`, `docs/`, `data/data_manifest.json`, or peer contributor directories. Clone upstream repositories under `baselines/<Model>` (gitignored).
+Contributors submit via **Fork & Pull Request** into `hoangnecon/NCKH_TS_Benchmark` (`main`) from their assigned branch (`bench/<student_id>-<model>`). Modify only `students/<student_id>_<model>/` and write logs under `experiments/baseline_v1/<dataset>/<model>/`. Do not modify `src/`, `scripts/`, `docs/`, `data/data_manifest.json`, or peer contributor directories. Clone upstream repositories under `baselines/<Model>` (gitignored).
 
 Required files under `students/<student_id>_<model>/` (add `requirements.txt` only if extra packages are needed):
 

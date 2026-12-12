@@ -3,11 +3,23 @@
 - Contributor: `Phan Khánh Hưng` (`25DS010`)
 - Model: `patchtst`
 - Upstream repository (`SPEC-010`): `https://github.com/yuqinie98/PatchTST` @ `204c21efe0b39603ad6e2ca640ef5896646ab1a9`
-- Git branch: `bench/25DS010-patchtst`
+- Assigned Git branch (on your fork): `bench/25DS010-patchtst`
+
+## 0. Fork, Clone & Create Branch (Do Not Work on `main`)
+
+1. Click **Fork** at `https://github.com/hoangnecon/NCKH_TS_Benchmark` to create your personal copy.
+2. Clone your fork and create your assigned branch:
+```bash
+git clone https://github.com/<your-github-username>/NCKH_TS_Benchmark.git
+cd NCKH_TS_Benchmark
+git remote add upstream https://github.com/hoangnecon/NCKH_TS_Benchmark.git
+git checkout -b bench/25DS010-patchtst
+git branch --show-current   # must print: bench/25DS010-patchtst
+```
 
 ## 1. Checkout Upstream Repository (Full History, No `--depth 1`)
 
-```powershell
+```bash
 git clone https://github.com/yuqinie98/PatchTST baselines/PatchTST
 git -C baselines/PatchTST checkout 204c21efe0b39603ad6e2ca640ef5896646ab1a9
 git -C baselines/PatchTST rev-parse HEAD
@@ -15,13 +27,24 @@ git -C baselines/PatchTST rev-parse HEAD
 
 ## 2. Run Benchmarks on 1x Tesla T4 (`M1_smoke` and `M2_full`)
 
-```powershell
+```bash
 # Add exact run_benchmark.py commands for M1_smoke and M2_full here
 ```
 
 ## 3. Self-Check Logs and Submission (Set `status: submitted` in `REPORT.md` First)
 
-```powershell
+```bash
 python scripts/validate_and_aggregate.py --exp_dir experiments/baseline_v1 --model patchtst --manifest data/data_manifest.json --require_official --require_quantiles --require_diagnostics --require_baseline_provenance --no_write --strict
 python scripts/check_submission_format.py --student_dir students/25DS010_patchtst --exp_dir experiments/baseline_v1 --data_dir data --dataset etth1 --manifest data/data_manifest.json --milestone M1_smoke --strict
 ```
+
+## 4. Commit, Push & Open Pull Request
+
+```bash
+git status   # verify only students/25DS010_patchtst/ and experiments/baseline_v1/ are touched
+git add students/25DS010_patchtst/ experiments/baseline_v1/
+git commit -m "feat(patchtst): submit M1_smoke benchmark and REPORT.md"
+git push -u origin bench/25DS010-patchtst
+```
+
+Then open a Pull Request on GitHub from `<your-github-username>/NCKH_TS_Benchmark:bench/25DS010-patchtst` into `hoangnecon/NCKH_TS_Benchmark:main`, and paste the PR URL into the shared Google Sheet Tracker.
