@@ -303,7 +303,7 @@ def run_single_experiment(
         seed=seed,
         owner="25DS026",
         is_official=is_official,
-        save_checkpoint=args.checkpoint_dir is not None,
+        save_checkpoint=False,
         baseline_repo_url=BASELINE_REPO_URL,
         baseline_repo_commit=BASELINE_REPO_COMMIT,
         hyperparams=hyperparams
