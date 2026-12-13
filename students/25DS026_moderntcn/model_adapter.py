@@ -10,10 +10,11 @@ Requirements:
 
 Implements the model interface required by SPEC-010.
 """
+from __future__ import annotations
 from pathlib import Path
 from copy import deepcopy
 
-from __future__ import annotations
+
 
 from typing import Any, Dict
 
