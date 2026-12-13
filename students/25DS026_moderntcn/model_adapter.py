@@ -73,14 +73,7 @@ def resolve_model_hyperparams(hyperparams=None):
 
     return config
 
-def build_student_model(
-    seq_len: int,
-    pred_len: int,
-    c_in: int,
-    hyperparams: Dict[str, Any],
-) -> nn.Module:
-    """Instantiate and return an nn.Module mapping [B, seq_len, c_in] -> [B, pred_len, c_in]."""
-    raise NotImplementedError("Implement build_student_model() using the checked-out upstream repo.")
+
 
 def load_upstream_model():
 
