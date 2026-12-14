@@ -1,0 +1,19 @@
+[2026-12-14 02:25:13] [INFO] START run_id=baseline_v1__etth2__moderntcn__L96_H336__s2026 | official=True | owner=25DS026 | seed=2026 | git=614a48a0ce12 (dirty=False)
+[2026-12-14 02:25:13] [INFO] DATA dataset=etth2 | file=ETTh2.csv | sha256=a3dc2c597b92... | split=ett_hour | windows=(tr=8209, va=2545, te=2545) | manifest_verified=True
+[2026-12-14 02:25:15] [INFO] EPOCH 001 | train_loss=0.678573 | val_mse=0.370588 | val_mae=0.409983 | lr=1.00e-04 | best=True
+[2026-12-14 02:25:17] [INFO] EPOCH 002 | train_loss=0.648939 | val_mse=0.372307 | val_mae=0.410236 | lr=1.00e-04 | best=False
+[2026-12-14 02:25:19] [INFO] EPOCH 003 | train_loss=0.639963 | val_mse=0.365265 | val_mae=0.405398 | lr=1.00e-04 | best=True
+[2026-12-14 02:25:22] [INFO] EPOCH 004 | train_loss=0.625310 | val_mse=0.371216 | val_mae=0.407208 | lr=1.00e-04 | best=False
+[2026-12-14 02:25:24] [INFO] EPOCH 005 | train_loss=0.604082 | val_mse=0.381754 | val_mae=0.410578 | lr=1.00e-04 | best=False
+[2026-12-14 02:25:26] [INFO] EPOCH 006 | train_loss=0.585031 | val_mse=0.377567 | val_mae=0.408194 | lr=1.00e-04 | best=False
+[2026-12-14 02:25:28] [INFO] EPOCH 007 | train_loss=0.565407 | val_mse=0.366420 | val_mae=0.403825 | lr=1.00e-04 | best=False
+[2026-12-14 02:25:30] [INFO] EPOCH 008 | train_loss=0.546554 | val_mse=0.365200 | val_mae=0.404298 | lr=1.00e-04 | best=True
+[2026-12-14 02:25:32] [INFO] EPOCH 009 | train_loss=0.530256 | val_mse=0.358371 | val_mae=0.402855 | lr=1.00e-04 | best=True
+[2026-12-14 02:25:34] [INFO] EPOCH 010 | train_loss=0.519020 | val_mse=0.360579 | val_mae=0.404274 | lr=1.00e-04 | best=False
+[2026-12-14 02:25:37] [INFO] EPOCH 011 | train_loss=0.510471 | val_mse=0.358788 | val_mae=0.404394 | lr=1.00e-04 | best=False
+[2026-12-14 02:25:39] [INFO] EPOCH 012 | train_loss=0.503408 | val_mse=0.360543 | val_mae=0.404832 | lr=1.00e-04 | best=False
+[2026-12-14 02:25:41] [INFO] EPOCH 013 | train_loss=0.498970 | val_mse=0.366010 | val_mae=0.406524 | lr=1.00e-04 | best=False
+[2026-12-14 02:25:43] [INFO] EPOCH 014 | train_loss=0.494494 | val_mse=0.361950 | val_mae=0.405958 | lr=1.00e-04 | best=False
+[2026-12-14 02:25:43] [INFO] Early stopping at epoch 14
+[2026-12-14 02:25:43] [INFO] Checkpoint saved: /content/drive/MyDrive/NCKH_K25/25DS026_ModernTCN/checkpoints/baseline_v1__etth2__moderntcn__L96_H336__s2026.pt
+[2026-12-14 02:25:43] [INFO] FINISH run_id=baseline_v1__etth2__moderntcn__L96_H336__s2026 | test_mse=0.415510 | test_mae=0.426308 | test_rmse=0.644600 | best_ep=9 | elapsed=30.61s
