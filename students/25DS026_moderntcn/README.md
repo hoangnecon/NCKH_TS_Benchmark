@@ -37,10 +37,11 @@ Download the eight canonical datasets following `data/README.md` and verify thei
 
 ```bash
 # Google Drive workspace
-DRIVE_ROOT="/content/drive/MyDrive/NCKH_K25/25DS026_ModernTCN"
+# Set DRIVE_ROOT to your mounted benchmark workspace.
+: "${DRIVE_ROOT:?Set DRIVE_ROOT before running benchmarks}"
 
 # M1_smoke: 6 official runs
-python students/25DS026_moderntcn/run_benchmark.py \
+python -B students/25DS026_moderntcn/run_benchmark.py \
     --data_dir data \
     --manifest data/data_manifest.json \
     --exp_group baseline_v1 \
@@ -50,7 +51,7 @@ python students/25DS026_moderntcn/run_benchmark.py \
     --backup_root "$DRIVE_ROOT/backups"
 
 # M2_full: 72 official runs
-python students/25DS026_moderntcn/run_benchmark.py \
+python -B students/25DS026_moderntcn/run_benchmark.py \
     --data_dir data \
     --manifest data/data_manifest.json \
     --exp_group baseline_v1 \
@@ -63,8 +64,8 @@ python students/25DS026_moderntcn/run_benchmark.py \
 ## 3. Self-Check Logs and Submission (Set `status: submitted` in `REPORT.md` First)
 
 ```bash
-python scripts/validate_and_aggregate.py --exp_dir experiments/baseline_v1 --model moderntcn --manifest data/data_manifest.json --require_official --require_quantiles --require_diagnostics --require_baseline_provenance --no_write --strict
-python scripts/check_submission_format.py --student_dir students/25DS026_moderntcn --exp_dir experiments/baseline_v1 --data_dir data --dataset etth1 --manifest data/data_manifest.json --milestone M2_full --strict
+python -B scripts/validate_and_aggregate.py --exp_dir experiments/baseline_v1 --model moderntcn --manifest data/data_manifest.json --require_official --require_quantiles --require_diagnostics --require_baseline_provenance --no_write --strict
+python -B scripts/check_submission_format.py --student_dir students/25DS026_moderntcn --exp_dir experiments/baseline_v1 --data_dir data --dataset etth1 --manifest data/data_manifest.json --milestone M2_full --strict
 ```
 
 ## 4. Commit, Push & Open Pull Request
@@ -122,3 +123,23 @@ completion checks are satisfied.
 
 - Final public submission oracle gates: 4/4 PASS.
 - Final strict artifact validation: 72/72 PASS.
+
+## Shared Google Drive Submission
+
+The official advisor submission folder is
+`03_25DS026_ModernTCN`.
+
+Shared Drive: https://drive.google.com/drive/folders/1XPEMN1yBhrgCP2lmSV9--aQXoLNHFvqR
+
+The submission includes:
+
+- 72 official checkpoints and one debug checkpoint.
+- Backups of all 72 official experiment runs.
+- Updated `25DS026_ModernTCN_Benchmark.ipynb`.
+- Updated `DEBUG_NOTES.md`.
+
+Set `DRIVE_ROOT` to the appropriate mounted workspace
+when reproducing experiments. The Colab mount path
+depends on the user's Drive configuration.
+
+Historical M1 artifacts remain unchanged.
