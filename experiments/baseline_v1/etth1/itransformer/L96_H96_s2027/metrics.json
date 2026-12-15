@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0",
+  "run_id": "baseline_v1__etth1__itransformer__L96_H96__s2027",
+  "status": "completed",
+  "started_at_utc": "2026-12-15T05:04:14Z",
+  "finished_at_utc": "2026-12-15T05:04:28Z",
+  "elapsed_sec": 14.984,
+  "error_message": null,
+  "test_mse": 0.38758736377294967,
+  "test_mae": 0.40356498727393475,
+  "test_rmse": 0.6225651482157909,
+  "error_quantiles": {
+    "abs_p50": 0.2611218988895416,
+    "abs_p90": 0.8874400138854982,
+    "abs_p95": 1.3355376839637756,
+    "abs_p99": 2.4609185886383074,
+    "sq_p50": 0.06818464607968,
+    "sq_p90": 0.7875497782450932,
+    "sq_p95": 1.7836609052873258,
+    "sq_p99": 6.056120299905559
+  },
+  "quantiles_exact": true,
+  "per_channel": {
+    "n_channels": 7,
+    "mse_summary": {
+      "min": 0.05586,
+      "p10": 0.099662,
+      "p25": 0.153638,
+      "p50": 0.216246,
+      "p75": 0.660804,
+      "p90": 0.797985,
+      "p95": 0.805054,
+      "p99": 0.810708,
+      "max": 0.812122,
+      "mean": 0.387587,
+      "std": 0.295746
+    },
+    "mae_summary": {
+      "min": 0.183519,
+      "p10": 0.238748,
+      "p25": 0.291012,
+      "p50": 0.347582,
+      "p75": 0.557086,
+      "p90": 0.5955,
+      "p95": 0.596579,
+      "p99": 0.597442,
+      "max": 0.597657,
+      "mean": 0.403565,
+      "std": 0.153489
+    },
+    "worst_5": [
+      {
+        "ch": 2,
+        "name": "MUFL",
+        "mse": 0.812122,
+        "mae": 0.594061
+      },
+      {
+        "ch": 0,
+        "name": "HUFL",
+        "mse": 0.788561,
+        "mae": 0.597657
+      },
+      {
+        "ch": 4,
+        "name": "LUFL",
+        "mse": 0.533047,
+        "mae": 0.520111
+      },
+      {
+        "ch": 1,
+        "name": "HULL",
+        "mse": 0.216246,
+        "mae": 0.347582
+      },
+      {
+        "ch": 3,
+        "name": "MULL",
+        "mse": 0.178412,
+        "mae": 0.306457
+      }
+    ],
+    "best_5": [
+      {
+        "ch": 6,
+        "name": "OT",
+        "mse": 0.05586,
+        "mae": 0.183519
+      },
+      {
+        "ch": 5,
+        "name": "LULL",
+        "mse": 0.128864,
+        "mae": 0.275567
+      },
+      {
+        "ch": 3,
+        "name": "MULL",
+        "mse": 0.178412,
+        "mae": 0.306457
+      },
+      {
+        "ch": 1,
+        "name": "HULL",
+        "mse": 0.216246,
+        "mae": 0.347582
+      },
+      {
+        "ch": 4,
+        "name": "LUFL",
+        "mse": 0.533047,
+        "mae": 0.520111
+      }
+    ],
+    "mse_by_channel": {
+      "HUFL": 0.788561,
+      "HULL": 0.216246,
+      "MUFL": 0.812122,
+      "MULL": 0.178412,
+      "LUFL": 0.533047,
+      "LULL": 0.128864,
+      "OT": 0.05586
+    },
+    "mae_by_channel": {
+      "HUFL": 0.597657,
+      "HULL": 0.347582,
+      "MUFL": 0.594061,
+      "MULL": 0.306457,
+      "LUFL": 0.520111,
+      "LULL": 0.275567,
+      "OT": 0.183519
+    }
+  },
+  "horizon_profile": {
+    "horizon": 96,
+    "q1_mse": 0.31435,
+    "q2_mse": 0.383506,
+    "q3_mse": 0.415097,
+    "q4_mse": 0.437397,
+    "q1_mae": 0.364674,
+    "q2_mae": 0.403143,
+    "q3_mae": 0.419107,
+    "q4_mae": 0.427336,
+    "degradation_q4_over_q1": 1.3914
+  },
+  "window_error_stats": {
+    "n_windows": 2785,
+    "mse_summary": {
+      "min": 0.126819,
+      "p10": 0.201557,
+      "p25": 0.262456,
+      "p50": 0.348646,
+      "p75": 0.446996,
+      "p90": 0.614852,
+      "p95": 0.713685,
+      "p99": 1.155304,
+      "max": 1.469857,
+      "mean": 0.387587,
+      "std": 0.193395
+    },
+    "worst_5_windows": [
+      {
+        "window_idx": 1824,
+        "mse": 1.469857
+      },
+      {
+        "window_idx": 1825,
+        "mse": 1.462943
+      },
+      {
+        "window_idx": 1828,
+        "mse": 1.46109
+      },
+      {
+        "window_idx": 1823,
+        "mse": 1.459321
+      },
+      {
+        "window_idx": 1822,
+        "mse": 1.455736
+      }
+    ]
+  },
+  "n_test_samples": 2785,
+  "best_epoch": 2,
+  "best_val_mse": 0.6821143328475985,
+  "epochs_ran": 7,
+  "efficiency": {
+    "params": 6404704,
+    "macs": null,
+    "peak_vram_mb": 139.9423828125,
+    "sec_per_epoch": 2.0788644029998977,
+    "ms_per_batch": 2.78545900005156
+  },
+  "extra": {
+    "milestone": "M1_smoke",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "scheduler": "none",
+    "epochs_ran": 7,
+    "macs_status": "not_reported_incomplete_thop_coverage"
+  }
+}

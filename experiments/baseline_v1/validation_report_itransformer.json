@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "exp_dir": "experiments/baseline_v1",
+  "filter_model": "itransformer",
+  "manifest_path": "data/data_manifest.json",
+  "require_official": true,
+  "require_quantiles": true,
+  "require_diagnostics": true,
+  "require_baseline_provenance": true,
+  "total_runs": 6,
+  "passed_runs": 6,
+  "failed_runs": 0,
+  "group_errors": [],
+  "all_passed": true,
+  "runs": [
+    {
+      "run_id": "baseline_v1__etth1__itransformer__L96_H336__s2026",
+      "run_dir": "experiments/baseline_v1/etth1/itransformer/L96_H336_s2026",
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "run_id": "baseline_v1__etth1__itransformer__L96_H336__s2027",
+      "run_dir": "experiments/baseline_v1/etth1/itransformer/L96_H336_s2027",
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "run_id": "baseline_v1__etth1__itransformer__L96_H336__s2028",
+      "run_dir": "experiments/baseline_v1/etth1/itransformer/L96_H336_s2028",
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "run_id": "baseline_v1__etth1__itransformer__L96_H96__s2026",
+      "run_dir": "experiments/baseline_v1/etth1/itransformer/L96_H96_s2026",
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "run_id": "baseline_v1__etth1__itransformer__L96_H96__s2027",
+      "run_dir": "experiments/baseline_v1/etth1/itransformer/L96_H96_s2027",
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "run_id": "baseline_v1__etth1__itransformer__L96_H96__s2028",
+      "run_dir": "experiments/baseline_v1/etth1/itransformer/L96_H96_s2028",
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}
