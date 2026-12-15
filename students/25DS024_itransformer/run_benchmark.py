@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import importlib
 import json
 import math
@@ -360,10 +361,10 @@ def train_model(
         if is_best:
             best_val_mse = val_mse
             best_epoch = epoch
-            best_state = {
-                name: tensor.detach().cpu().clone()
+            best_state = copy.deepcopy({
+                name: tensor.detach().cpu()
                 for name, tensor in model.state_dict().items()
-            }
+            })
             epochs_without_improvement = 0
         else:
             epochs_without_improvement += 1
