@@ -35,9 +35,9 @@ updated: "2026-12-15"
 ## 3. Quantitative Results (mean ± std over 3 seeds)
 
 | Dataset | L | H | MSE (mean ± std) | MAE (mean ± std) | Seeds | Data SHA-256 (12) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| etth1 | 96 | 96 | 0.3874 ± 0.0005 | 0.3966 ± 0.0008 | 2026,2027,2028 | f18de3ad269c |
-| etth1 | 96 | 336 | 0.4765 ± 0.0009 | 0.4450 ± 0.0005 | 2026,2027,2028 | f18de3ad269c |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| etth1 | 96 | 96 | 0.3874 ± 0.0005 | 0.3966 ± 0.0008 | 3/3 | f18de3ad269c |
+| etth1 | 96 | 336 | 0.4765 ± 0.0009 | 0.4450 ± 0.0005 | 3/3 | f18de3ad269c |
 
 Standard deviation is the sample standard deviation (n-1) over the three seeds, as computed by the repository aggregator.
 
@@ -45,10 +45,10 @@ Standard deviation is the sample standard deviation (n-1) over the three seeds, 
 
 Measured on a single Tesla T4; values are averaged over the three seeds. `Peak VRAM` is `torch.cuda.max_memory_allocated`, `Train` is the median epoch time after one warm-up epoch (one SAM epoch performs two forward/backward passes per batch), `Infer` is the mean test-batch latency after one warm-up batch.
 
-| Dataset | H | Params | MACs (batch of 1) | Peak VRAM (MB) | Train (s/epoch) | Infer (ms/batch) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| etth1 | 96 | 21,742 | 156,016 | 19.9 | 1.11 | 0.95 |
-| etth1 | 336 | 45,022 | 317,296 | 23.6 | 1.06 | 0.82 |
+| Dataset | L | H | Params | MACs (batch of 1) | Peak VRAM (MB) | Train (s/epoch) | Infer (ms/batch) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| etth1 | 96 | 96 | 21,742 | 156,016 | 19.9 | 1.11 | 0.95 |
+| etth1 | 96 | 336 | 45,022 | 317,296 | 23.6 | 1.06 | 0.82 |
 
 ## 5. Implementation Notes and Failure Cases
 
@@ -58,4 +58,4 @@ Measured on a single Tesla T4; values are averaged over the three seeds. `Peak V
 - Early stopping: triggered in every run (patience 5, before the 20-epoch cap). Epochs run = [18, 14, 12] at H=96 and [11, 11, 12] at H=336 (one entry per seed); best epochs = [13, 9, 7] and [6, 6, 7] respectively.
 - Validation MSE is considerably higher than test MSE for every run (for example about 0.70 vs 0.39 at H=96), consistent with the train-to-validation shift audited in `data/data_manifest.json`; model selection uses validation only.
 - Failed or OOM runs: none. One exploratory 1-epoch smoke run was executed under `dev_25ds013` (not part of this submission).
-- Comparison with published ETTh1 numbers: the SAMformer paper (arXiv:2402.10198) reports MSE of 0.402 (H=96) and 0.425 (H=336) with look-back 512. Our results at look-back 96 are 0.3874 (H=96) and 0.4765 (H=336). Because look-back, optimizer settings, epochs, batch size and data pipeline differ, this is not a like-for-like comparison, and the causes of the differences were not isolated in this milestone.
+- Comparison with published ETTh1 numbers: the SAMformer paper (Ilbert et al., ICML 2024, arXiv:2402.10198; Table 1 for Test MSE and Appendix B.1 Table 6 for Test MAE, evaluated with look-back L=512 over 5 seeds) reports MSE 0.381±0.003 / MAE 0.402±0.001 at H=96 and MSE 0.423±0.001 / MAE 0.425±0.000 at H=336. Our results use a shorter look-back window L=96 (3 seeds), achieving MSE 0.3874±0.0005 / MAE 0.3966±0.0008 at H=96 and MSE 0.4765±0.0009 / MAE 0.4450±0.0005 at H=336.
