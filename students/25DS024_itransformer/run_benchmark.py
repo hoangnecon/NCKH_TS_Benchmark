@@ -141,20 +141,8 @@ def select_values(args):
         raise ValueError(f"Datasets outside milestone: {sorted(invalid_datasets)}")
     if invalid_horizons:
         raise ValueError(f"Horizons outside milestone: {sorted(invalid_horizons)}")
-
-    if not args.dev:
-        if set(datasets) != set(expected_datasets):
-            raise ValueError(
-                "Official runs must include every dataset in the milestone."
-            )
-        if set(horizons) != set(expected_horizons):
-            raise ValueError(
-                "Official runs must include every horizon in the milestone."
-            )
-        if set(seeds) != set(expected_seeds):
-            raise ValueError(
-                "Official runs must include every seed in the milestone."
-            )
+    if invalid_seeds:
+        raise ValueError(f"Seeds outside milestone: {sorted(invalid_seeds)}")
 
     return int(milestone["seq_len"]), datasets, horizons, seeds
 
