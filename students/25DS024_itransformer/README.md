@@ -28,14 +28,30 @@ git -C baselines/iTransformer rev-parse HEAD
 ## 2. Run Benchmarks on 1x Tesla T4 (`M1_smoke` and `M2_full`)
 
 ```bash
-# Add exact run_benchmark.py commands for M1_smoke and M2_full here
+# M1_smoke: 6 official runs (ETTh1, H=96/336, seeds=2026/2027/2028)
+python students/25DS024_itransformer/run_benchmark.py \
+  --data_dir data \
+  --out_root experiments \
+  --manifest data/data_manifest.json \
+  --milestone M1_smoke \
+  --device cuda
+
+# M2_full: 72 official runs (8 datasets, H=96/336/720, 3 seeds)
+# Run only when all 8 datasets have been downloaded and verified.
+python students/25DS024_itransformer/run_benchmark.py \
+  --data_dir data \
+  --out_root experiments \
+  --manifest data/data_manifest.json \
+  --milestone M2_full \
+  --device cuda
 ```
 
 ## 3. Self-Check Logs and Submission (Set `status: submitted` in `REPORT.md` First)
 
 ```bash
 python scripts/validate_and_aggregate.py --exp_dir experiments/baseline_v1 --model itransformer --manifest data/data_manifest.json --require_official --require_quantiles --require_diagnostics --require_baseline_provenance --no_write --strict
-python scripts/check_submission_format.py --student_dir students/25DS024_itransformer --exp_dir experiments/baseline_v1 --data_dir data --dataset etth1 --manifest data/data_manifest.json --milestone M1_smoke --strict
+python scripts/check_submission_format.py --student_dir students/25DS024_itransformer --exp_dir experiments/baseline_v1 --data_dir data --dataset etth1 --manifest data/data_manifest.json --milestone M1_smoke \
+  --device cuda --strict
 ```
 
 ## 4. Commit, Push & Open Pull Request
