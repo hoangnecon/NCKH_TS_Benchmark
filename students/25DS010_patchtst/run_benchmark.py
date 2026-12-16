@@ -68,6 +68,51 @@ STUDENT_NAME = "Phan Khánh Hưng"
 MODEL_NAME = "patchtst"
 DEFAULT_DEV_GROUP = "dev_25ds010"
 
+# Official published multivariate forecasting results transcribed directly from
+# Table 3 of Nie et al., "A Time Series is Worth 64 Words: Long-term Forecasting
+# with Transformers" (ICLR 2023, https://arxiv.org/abs/2211.14730; official image:
+# https://github.com/yuqinie98/PatchTST/blob/main/pic/table3.png).
+# Format: (dataset_key, horizon) -> {"p42": (mse, mae), "p64": (mse, mae)}
+# where PatchTST/42 uses L=336 and PatchTST/64 uses L=512 (patch_len=16, stride=8).
+# Note: metropt3 and solar are not evaluated in Nie et al. (ICLR 2023).
+PATCHTST_PAPER_URL = "https://arxiv.org/abs/2211.14730"
+PATCHTST_PAPER_CITATION = (
+    "Nie, Y., Nguyen, N. H., Sinthong, P., & Kalagnanam, J. (2023). "
+    "*A Time Series is Worth 64 Words: Long-term Forecasting with Transformers*. "
+    f"ICLR 2023 ([arXiv:2211.14730]({PATCHTST_PAPER_URL}), "
+    f"[GitHub]({BASELINE_REPO_URL}))."
+)
+PATCHTST_PAPER_TABLE3: Dict[Tuple[str, int], Dict[str, Tuple[float, float]]] = {
+    ("etth1", 96): {"p42": (0.375, 0.399), "p64": (0.370, 0.400)},
+    ("etth1", 336): {"p42": (0.431, 0.436), "p64": (0.422, 0.440)},
+    ("etth1", 720): {"p42": (0.449, 0.466), "p64": (0.447, 0.468)},
+    ("etth2", 96): {"p42": (0.274, 0.336), "p64": (0.274, 0.337)},
+    ("etth2", 336): {"p42": (0.331, 0.380), "p64": (0.329, 0.384)},
+    ("etth2", 720): {"p42": (0.379, 0.422), "p64": (0.379, 0.422)},
+    ("ettm1", 96): {"p42": (0.290, 0.342), "p64": (0.293, 0.346)},
+    ("ettm1", 336): {"p42": (0.366, 0.392), "p64": (0.369, 0.392)},
+    ("ettm1", 720): {"p42": (0.420, 0.424), "p64": (0.416, 0.420)},
+    ("ettm2", 96): {"p42": (0.165, 0.255), "p64": (0.166, 0.256)},
+    ("ettm2", 336): {"p42": (0.278, 0.329), "p64": (0.274, 0.329)},
+    ("ettm2", 720): {"p42": (0.367, 0.385), "p64": (0.362, 0.385)},
+    ("weather", 96): {"p42": (0.152, 0.199), "p64": (0.149, 0.198)},
+    ("weather", 336): {"p42": (0.249, 0.283), "p64": (0.245, 0.282)},
+    ("weather", 720): {"p42": (0.320, 0.335), "p64": (0.314, 0.334)},
+    ("electricity", 96): {"p42": (0.130, 0.222), "p64": (0.129, 0.222)},
+    ("electricity", 336): {"p42": (0.167, 0.261), "p64": (0.163, 0.259)},
+    ("electricity", 720): {"p42": (0.202, 0.291), "p64": (0.197, 0.290)},
+}
+
+
+def _format_macs(macs: int) -> str:
+    if macs >= 1_000_000_000:
+        return f"{macs / 1_000_000_000:.2f}G"
+    if macs >= 1_000_000:
+        return f"{macs / 1_000_000:.2f}M"
+    if macs >= 1_000:
+        return f"{macs / 1_000:.2f}K"
+    return str(macs)
+
 
 def _synchronize(device: torch.device) -> None:
     if device.type == "cuda":
@@ -533,7 +578,7 @@ def update_report_from_logs(
             f"({coverage['found_runs']}/{coverage['expected_runs']}), missing: {coverage['missing']}."
         )
 
-    # Read representative config.json and data_provenance.json from validated runs
+    # Read representative and per-run artifacts from validated runs
     run_dirs = {
         r["run_id"]: Path(r["run_dir"])
         for r in report_obj["runs"]
@@ -541,7 +586,6 @@ def update_report_from_logs(
     }
     first_rdir = next(iter(run_dirs.values()))
     sample_cfg = json.loads((first_rdir / "config.json").read_text(encoding="utf-8"))
-    sample_prov = json.loads((first_rdir / "data_provenance.json").read_text(encoding="utf-8"))
     env = sample_cfg.get("environment", {})
     hp = sample_cfg.get("hyperparams", {})
 
@@ -583,14 +627,54 @@ def update_report_from_logs(
         k = (rec["dataset"], int(rec["seq_len"]), int(rec["pred_len"]))
         recs_by_key.setdefault(k, []).append(rec)
 
+    # Load per-run JSON artifacts for detailed §2, §4, and §5 tables
+    run_artifacts: Dict[str, Dict[str, Any]] = {}
+    for rid, rdir in run_dirs.items():
+        run_artifacts[rid] = {
+            "config": json.loads((rdir / "config.json").read_text(encoding="utf-8")),
+            "prov": json.loads((rdir / "data_provenance.json").read_text(encoding="utf-8")),
+            "metrics": json.loads((rdir / "metrics.json").read_text(encoding="utf-8")),
+        }
+
+    # §2 Dataset Summary Table (one row per dataset, using H=96 provenance for window counts)
+    dataset_rows: List[str] = []
+    dataset_notes: List[str] = []
+    seen_datasets: List[str] = []
+    for ds in mspec["datasets"]:
+        if ds in seen_datasets:
+            continue
+        seen_datasets.append(ds)
+        ref_key = (ds, int(mspec["seq_len"]), int(mspec["horizons"][0]))
+        ref_recs = sorted(recs_by_key[ref_key], key=lambda r: int(r["seed"]))
+        prov = run_artifacts[ref_recs[0]["run_id"]]["prov"]
+        win_str = f"{prov['train_windows']:,} / {prov['val_windows']:,} / {prov['test_windows']:,}"
+        raw_nans = int(prov.get("nan_count_before_fill", 0))
+        dataset_rows.append(
+            f"| `{ds}` | `{prov.get('split_type', 'n/a')}` | {int(prov['total_rows']):,} | "
+            f"{int(prov['c_in'])} | `{prov.get('border1s')}` | `{prov.get('border2s')}` | "
+            f"`{win_str}` | {raw_nans:,} |"
+        )
+        if ds == "metropt3":
+            dataset_notes.append(
+                f"`metropt3` contains `{raw_nans:,}` raw missing values (`nan_count_before_fill`) "
+                f"across {int(prov['c_in'])} channels; imputed strictly causally across the `train_end` boundary without `dropna()`."
+            )
+        elif ds == "solar":
+            dataset_notes.append(
+                f"`solar` is loaded from headerless `solar_AL.txt` with {int(prov['c_in'])} numeric channels named `ch_0`..`ch_{int(prov['c_in']) - 1}`."
+            )
+
     quant_rows: List[str] = []
     cost_rows: List[str] = []
-    etth1_bench: Dict[int, Dict[str, Any]] = {}
+    diag_rows: List[str] = []
+    paper_rows: List[str] = []
+    non_paper_datasets: List[str] = []
 
     for key in expected_keys:
         ds, slen, plen = key
         g = grouped_map[key]
-        recs = recs_by_key[key]
+        recs = sorted(recs_by_key[key], key=lambda r: int(r["seed"]))
+        arts = [run_artifacts[r["run_id"]] for r in recs]
 
         sha12 = str(g["data_sha256"])[:12]
         mse_str = f"{float(g['test_mse_mean']):.4f} ± {float(g['test_mse_std']):.4f}"
@@ -598,46 +682,115 @@ def update_report_from_logs(
         quant_rows.append(
             f"| `{ds}` | {slen} | {plen} | {mse_str} | {mae_str} | `{g['n_seeds']}/3` | `{sha12}` |"
         )
-        if ds == "etth1":
-            etth1_bench[plen] = g
 
+        # §4 Compute cost (with Batch Size and MACs)
+        bs_vals = [int(a["config"].get("hyperparams", {}).get("batch_size", 64)) for a in arts]
         params_vals = [int(r["params"]) for r in recs if r.get("params") is not None]
+        macs_vals = [
+            int(a["metrics"].get("efficiency", {}).get("macs"))
+            for a in arts
+            if a["metrics"].get("efficiency", {}).get("macs") is not None
+        ]
         vram_vals = [float(r["peak_vram_mb"]) for r in recs if r.get("peak_vram_mb") is not None]
         sec_vals = [float(r["sec_per_epoch"]) for r in recs if r.get("sec_per_epoch") is not None]
         ms_vals = [float(r["ms_per_batch"]) for r in recs if r.get("ms_per_batch") is not None]
 
-        params_s = str(params_vals[0]) if params_vals else "n/a"
+        bs_s = str(bs_vals[0]) if bs_vals else "n/a"
+        params_s = f"{params_vals[0]:,}" if params_vals else "n/a"
+        macs_s = _format_macs(macs_vals[0]) if macs_vals else "n/a"
         vram_s = f"{max(vram_vals):.2f}" if vram_vals else "n/a"
         sec_s = f"{statistics.fmean(sec_vals):.2f}" if sec_vals else "n/a"
         ms_s = f"{statistics.fmean(ms_vals):.2f}" if ms_vals else "n/a"
         cost_rows.append(
-            f"| `{ds}` | {slen} | {plen} | {params_s} | {vram_s} | {sec_s} | {ms_s} |"
+            f"| `{ds}` | {slen} | {plen} | {bs_s} | {params_s} | {macs_s} | {vram_s} | {sec_s} | {ms_s} |"
         )
 
-    # Build ETTh1 paper comparison lines if etth1 H=96 / H=336 are present
-    paper_ref_lines: List[str] = [
-        "Published PatchTST/42 (`L=336`, `patch_len=16`, `stride=8`, `train_epochs=100`, `batch_size=128`) "
-        "in *A Time Series is Worth 64 Words: Long-term Forecasting with Transformers* (Nie et al., ICLR 2023, Table 1) "
-        "reports on `ETTh1`: `H=96` MSE `0.375` / MAE `0.399`, `H=336` MSE `0.422` / MAE `0.436` "
-        "(and PatchTST/64 at `L=512`: `H=96` MSE `0.370` / MAE `0.400`, `H=336` MSE `0.413` / MAE `0.430`). "
-        "Because this benchmark locks lookback `L=96`, `max_epochs=20`, `patience=5`, `batch_size=64`, "
-        "and reports 3-seed `mean ± std` (`{2026, 2027, 2028}`), slightly higher error at `L=96` is expected "
-        "due to the shorter historical context window (12 patches at `L=96` vs 42 patches at `L=336`)."
-    ]
-    if 96 in etth1_bench and 336 in etth1_bench:
-        g96 = etth1_bench[96]
-        g336 = etth1_bench[336]
-        paper_ref_lines.append(
-            f"Measured `L=96` benchmark results: `H=96` MSE `{g96['test_mse_mean']:.4f} ± {g96['test_mse_std']:.4f}` "
-            f"(MAE `{g96['test_mae_mean']:.4f} ± {g96['test_mae_std']:.4f}`), "
-            f"`H=336` MSE `{g336['test_mse_mean']:.4f} ± {g336['test_mse_std']:.4f}` "
-            f"(MAE `{g336['test_mae_mean']:.4f} ± {g336['test_mae_std']:.4f}`)."
+        # §5 Convergence & diagnostics summary from metrics.json
+        conv_tokens = [
+            f"{a['metrics'].get('best_epoch', '?')}/{a['metrics'].get('epochs_ran', '?')}"
+            for a in arts
+        ]
+        p50_vals = [
+            float(a["metrics"]["error_quantiles"]["abs_p50"])
+            for a in arts
+            if "error_quantiles" in a["metrics"] and "abs_p50" in a["metrics"]["error_quantiles"]
+        ]
+        p99_vals = [
+            float(a["metrics"]["error_quantiles"]["abs_p99"])
+            for a in arts
+            if "error_quantiles" in a["metrics"] and "abs_p99" in a["metrics"]["error_quantiles"]
+        ]
+        deg_vals = [
+            float(a["metrics"]["horizon_profile"]["degradation_q4_over_q1"])
+            for a in arts
+            if "horizon_profile" in a["metrics"] and a["metrics"]["horizon_profile"].get("degradation_q4_over_q1") is not None
+        ]
+        q_str = (
+            f"{statistics.fmean(p50_vals):.3f} / {statistics.fmean(p99_vals):.3f}"
+            if (p50_vals and p99_vals)
+            else "n/a"
         )
+        deg_str = f"{statistics.fmean(deg_vals):.2f}x" if deg_vals else "n/a"
+
+        # Aggregate per-channel worst/best from first seed's worst_5 / best_5 (or mse_by_channel mean)
+        ch_mse_acc: Dict[str, List[float]] = {}
+        for a in arts:
+            pc = a["metrics"].get("per_channel", {})
+            by_ch = pc.get("mse_by_channel")
+            if isinstance(by_ch, dict) and by_ch:
+                for cname, cmse in by_ch.items():
+                    ch_mse_acc.setdefault(str(cname), []).append(float(cmse))
+        if ch_mse_acc:
+            ch_means = {c: statistics.fmean(vs) for c, vs in ch_mse_acc.items()}
+            worst_c = max(ch_means.items(), key=lambda kv: kv[1])
+            best_c = min(ch_means.items(), key=lambda kv: kv[1])
+            ch_str = f"`{worst_c[0]}` ({worst_c[1]:.3f}) / `{best_c[0]}` ({best_c[1]:.3f})"
+        else:
+            pc0 = arts[0]["metrics"].get("per_channel", {})
+            w0 = pc0.get("worst_5", [{}])[0] if pc0.get("worst_5") else {}
+            b0 = pc0.get("best_5", [{}])[0] if pc0.get("best_5") else {}
+            if w0 and b0:
+                ch_str = f"`{w0.get('name', '?')}` ({float(w0.get('mse', 0.0)):.3f}) / `{b0.get('name', '?')}` ({float(b0.get('mse', 0.0)):.3f})"
+            else:
+                ch_str = "n/a"
+
+        diag_rows.append(
+            f"| `{ds}` | {plen} | `{', '.join(conv_tokens)}` | {q_str} | {deg_str} | {ch_str} |"
+        )
+
+        # §5 Published Paper Table 3 comparison (exact numbers from Nie et al., ICLR 2023, Table 3)
+        paper_entry = PATCHTST_PAPER_TABLE3.get((ds, plen))
+        if paper_entry is not None:
+            p42_mse, p42_mae = paper_entry["p42"]
+            p64_mse, p64_mae = paper_entry["p64"]
+            paper_rows.append(
+                f"| `{ds}` | {plen} | {mse_str} | {mae_str} | "
+                f"{p42_mse:.3f} / {p42_mae:.3f} | {p64_mse:.3f} / {p64_mae:.3f} |"
+            )
+        elif ds not in non_paper_datasets:
+            non_paper_datasets.append(ds)
 
     today_str = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     n_runs = coverage["found_runs"]
-    b1 = sample_prov.get("border1s")
-    b2 = sample_prov.get("border2s")
+    first_h = int(mspec["horizons"][0])
+
+    section2_lines = [
+        "## 2. Dataset Implementation",
+        f"- Implemented independent `dataset_pipeline.py` per SPEC-009 §1: CSV/TXT/NPZ loading with timestamp column stripping and `±Inf -> NaN` before counting `nan_count_before_fill` (no `dropna()`), causal split-isolated NaN imputation (`train`: `ffill -> bfill -> 0.0`; `val/test`: causal `ffill` seeded from `arr[train_end-1]` with train-mean fallback, never `bfill`), train-only `StandardScaler` (`ddof=0`, `scale_ == 0 -> 1.0`), `float32` sliding windows with zero `label_len` overlap, deterministic `RandomSampler(generator=make_torch_generator(seed))` on train, and `shuffle=False, drop_last=False` on val/test. SHA-256 verified against `data/data_manifest.json`. Official validation: `{n_runs}/{n_runs} PASS, 0 FAIL`.",
+        "",
+        f"| Dataset | Split Policy | Rows | Channels | `border1s` | `border2s` | Windows (`H={first_h}`: train/val/test) | Raw NaNs |",
+        "| :--- | :--- | :---: | :---: | :--- | :--- | :---: | :---: |",
+        *dataset_rows,
+    ]
+    if dataset_notes:
+        section2_lines.append("")
+        for note in dataset_notes:
+            section2_lines.append(f"- {note}")
+
+    paper_note_extra = ""
+    if non_paper_datasets:
+        ds_list = ", ".join(f"`{d}`" for d in non_paper_datasets)
+        paper_note_extra = f" Note: {ds_list} are not evaluated in Nie et al. (ICLR 2023, Table 3)."
 
     content = "\n".join([
         "---",
@@ -662,8 +815,7 @@ def update_report_from_logs(
         f"- Hardware: {hw_line}",
         f"- Training & architecture hyperparameters: {hp_summary}",
         "",
-        "## 2. Dataset Implementation",
-        f"- Implemented independent `dataset_pipeline.py` per SPEC-009 §1: CSV/TXT/NPZ loading with timestamp column stripping and `±Inf -> NaN` before counting `nan_count_before_fill` (no `dropna()`), exact chronological split boundaries (e.g., `etth1`: `border1s={b1}`, `border2s={b2}`), causal split-isolated NaN imputation (`train`: `ffill -> bfill -> 0.0`; `val/test`: causal `ffill` seeded from `arr[train_end-1]` with train-mean fallback, never `bfill`), train-only `StandardScaler` (`ddof=0`, `scale_ == 0 -> 1.0`), `float32` sliding windows with zero `label_len` overlap, deterministic `RandomSampler(generator=make_torch_generator(seed))` on train, and `shuffle=False, drop_last=False` on val/test. SHA-256 verified against `data/data_manifest.json`. Official validation: `{n_runs}/{n_runs} PASS, 0 FAIL`.",
+        *section2_lines,
         "",
         "## 3. Quantitative Results (`mean ± std`, 3 seeds `{2026, 2027, 2028}`)",
         "",
@@ -673,14 +825,29 @@ def update_report_from_logs(
         "",
         "## 4. Measured Compute Cost (1x Tesla T4)",
         "",
-        "| Dataset | L | H | Params | Peak VRAM (MB) | Train (`s/epoch`) | Infer (`ms/batch`) |",
-        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
+        "| Dataset | L | H | Batch Size | Params | MACs | Peak VRAM (MB) | Train (`s/epoch`) | Infer (`ms/batch`) |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
         *cost_rows,
         "",
-        "## 5. Implementation Notes and Failure Cases",
-        "- Upstream adaptations (`drop_last`, normalization, `SAM`, `fuse_bn`, compatibility fixes): Upstream `PatchTST_supervised/models/PatchTST.py` (`Model`) is wrapped directly via `SimpleNamespace` without modifying any upstream file (`git diff HEAD --quiet` verified). RevIN (`revin=True, affine=False, subtract_last=False`) and `padding_patch='end'` match the official `etth1.sh` configuration. Validation and test DataLoaders enforce `drop_last=False` with exact sample-weighted `WeightedMetricAccumulator`. Best validation weights are restored in CPU memory before test evaluation; optional `.pt` checkpoints are saved strictly outside Git (`--checkpoint_dir`). MACs count all active `nn.Linear`, `nn.Conv1d`, and `_ScaledDotProductAttention` (`Q@K` and `Attn@V`) operations at `batch_size=1`. Peak VRAM reports the maximum across seeds; `s/epoch` (median after 1 warm-up epoch) and `ms/batch` report the mean across seeds.",
+        "- Notes: MACs count all active `nn.Linear`, `nn.Conv1d`, and `_ScaledDotProductAttention` (`Q@K` and `Attn@V`) operations at `batch_size=1`. Peak VRAM reports the maximum across seeds. `Train (s/epoch)` measures full epoch wall-clock time (training + validation + CPU `state_dict` copy on best epochs), taking the median after 1 warm-up epoch and averaging across seeds. `Infer (ms/batch)` reports the mean across seeds.",
+        "",
+        "## 5. Implementation Notes, Diagnostics, and Paper Comparison",
+        "- Upstream adaptations (`drop_last`, normalization, `SAM`, `fuse_bn`, compatibility fixes): Upstream `PatchTST_supervised/models/PatchTST.py` (`Model`) is wrapped directly via `SimpleNamespace` without modifying any upstream file (`git diff HEAD --quiet` verified). RevIN (`revin=True, affine=False, subtract_last=False`) and `padding_patch='end'` match the official `etth1.sh` configuration. Validation and test DataLoaders enforce `drop_last=False` with exact sample-weighted `WeightedMetricAccumulator`. Best validation weights are restored in CPU memory before test evaluation; optional `.pt` checkpoints are saved strictly outside Git (`--checkpoint_dir`).",
         f"- Failed or OOM runs (logged under `{DEFAULT_DEV_GROUP}` with `run.log` paths, or state \"None\"): None.",
-        f"- Comparison with published `ETTh1` numbers in `PatchTST_A_Time_Series_is_Worth_64_Words.pdf`: {' '.join(paper_ref_lines)}",
+        "",
+        "### 5.1. Convergence and Error Diagnostics (from `metrics.json`, 3 seeds `{2026, 2027, 2028}`)",
+        "",
+        "| Dataset | H | `best_epoch / epochs_ran` (seeds) | `abs_p50 / abs_p99` | Horizon `Q4/Q1` | Worst / Best Channel (MSE) |",
+        "| :--- | :---: | :---: | :---: | :---: | :--- |",
+        *diag_rows,
+        "",
+        "### 5.2. Comparison with Published Paper Results (Table 3)",
+        f"- Reference: {PATCHTST_PAPER_CITATION}",
+        f"- Published Table 3 reports **PatchTST/42** (`L=336`, 42 patches) and **PatchTST/64** (`L=512`, 64 patches) with `patch_len=16`, `stride=8`, `train_epochs=100`, `batch_size=128`. Because this benchmark locks lookback `L=96` (12 patches), `max_epochs=20`, `patience=5`, locked per-dataset batch sizes (`64/32/16`), and 3-seed `mean ± std`, higher error at `L=96` is expected due to the shorter historical context window and 20-epoch cap.{paper_note_extra}",
+        "",
+        "| Dataset | H | Ours (`L=96`) MSE | Ours (`L=96`) MAE | Paper PatchTST/42 (`L=336`) MSE / MAE | Paper PatchTST/64 (`L=512`) MSE / MAE |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: |",
+        *paper_rows,
         "",
     ])
 
