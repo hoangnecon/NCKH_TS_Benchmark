@@ -1,0 +1,91 @@
+{
+  "exp_group": "baseline_v1",
+  "dataset": "electricity",
+  "model": "moderntcn",
+  "seq_len": 96,
+  "pred_len": 336,
+  "seed": 2028,
+  "owner": "25DS026",
+  "is_official": true,
+  "save_checkpoint": false,
+  "baseline_repo_url": "https://github.com/luodhhh/ModernTCN",
+  "baseline_repo_commit": "56a9a2c018385cd5acef015378cae7f084d1b11c",
+  "hyperparams": {
+    "patch_size": 8,
+    "patch_stride": 4,
+    "stem_ratio": 6,
+    "downsample_ratio": 2,
+    "ffn_ratio": 1,
+    "num_blocks": [
+      1
+    ],
+    "large_size": [
+      51
+    ],
+    "small_size": [
+      5
+    ],
+    "dims": [
+      64,
+      64,
+      64,
+      64
+    ],
+    "dw_dims": [
+      256,
+      256,
+      256,
+      256
+    ],
+    "small_kernel_merged": false,
+    "backbone_dropout": 0.3,
+    "head_dropout": 0.0,
+    "use_multi_scale": false,
+    "revin": true,
+    "affine": false,
+    "subtract_last": false,
+    "freq": "h",
+    "individual": false,
+    "batch_size": 16,
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "optimizer": "adamw",
+    "scheduler": "none",
+    "loss": "mse",
+    "precision": "fp32",
+    "max_epochs": 20,
+    "patience": 5,
+    "grad_clip": 1.0,
+    "num_workers": 0,
+    "max_train_batches": null,
+    "call_structural_reparam": false,
+    "macs_method": "active_conv1d_linear_batch1"
+  },
+  "tags": [],
+  "notes": "",
+  "schema_version": "1.0",
+  "run_id": "baseline_v1__electricity__moderntcn__L96_H336__s2028",
+  "official_seeds_policy": [
+    2026,
+    2027,
+    2028
+  ],
+  "official_horizons_policy": [
+    96,
+    336,
+    720
+  ],
+  "created_at_utc": "2026-12-14T07:37:50Z",
+  "environment": {
+    "git_commit": "614a48a0ce12",
+    "git_dirty": false,
+    "python_version": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch_version": "2.14.1+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "gpu_total_mem_mb": 14912.7
+  }
+}

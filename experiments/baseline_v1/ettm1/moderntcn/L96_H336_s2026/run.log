@@ -1,0 +1,24 @@
+[2026-12-14 02:37:13] [INFO] START run_id=baseline_v1__ettm1__moderntcn__L96_H336__s2026 | official=True | owner=25DS026 | seed=2026 | git=614a48a0ce12 (dirty=False)
+[2026-12-14 02:37:13] [INFO] DATA dataset=ettm1 | file=ETTm1.csv | sha256=6ce1759b1a18... | split=ett_minute | windows=(tr=34129, va=11185, te=11185) | manifest_verified=True
+[2026-12-14 02:37:22] [INFO] EPOCH 001 | train_loss=0.427935 | val_mse=0.676270 | val_mae=0.540735 | lr=1.00e-04 | best=True
+[2026-12-14 02:37:31] [INFO] EPOCH 002 | train_loss=0.400782 | val_mse=0.663693 | val_mae=0.534820 | lr=1.00e-04 | best=True
+[2026-12-14 02:37:40] [INFO] EPOCH 003 | train_loss=0.384523 | val_mse=0.655144 | val_mae=0.531307 | lr=1.00e-04 | best=True
+[2026-12-14 02:37:49] [INFO] EPOCH 004 | train_loss=0.376578 | val_mse=0.650826 | val_mae=0.531485 | lr=1.00e-04 | best=True
+[2026-12-14 02:37:58] [INFO] EPOCH 005 | train_loss=0.371060 | val_mse=0.644085 | val_mae=0.529075 | lr=1.00e-04 | best=True
+[2026-12-14 02:38:07] [INFO] EPOCH 006 | train_loss=0.366473 | val_mse=0.645169 | val_mae=0.530143 | lr=1.00e-04 | best=False
+[2026-12-14 02:38:16] [INFO] EPOCH 007 | train_loss=0.362854 | val_mse=0.637256 | val_mae=0.526817 | lr=1.00e-04 | best=True
+[2026-12-14 02:38:24] [INFO] EPOCH 008 | train_loss=0.359438 | val_mse=0.634890 | val_mae=0.525373 | lr=1.00e-04 | best=True
+[2026-12-14 02:38:33] [INFO] EPOCH 009 | train_loss=0.356108 | val_mse=0.631871 | val_mae=0.524730 | lr=1.00e-04 | best=True
+[2026-12-14 02:38:42] [INFO] EPOCH 010 | train_loss=0.353260 | val_mse=0.632422 | val_mae=0.524072 | lr=1.00e-04 | best=False
+[2026-12-14 02:38:51] [INFO] EPOCH 011 | train_loss=0.350355 | val_mse=0.627758 | val_mae=0.522425 | lr=1.00e-04 | best=True
+[2026-12-14 02:39:00] [INFO] EPOCH 012 | train_loss=0.347569 | val_mse=0.626652 | val_mae=0.521168 | lr=1.00e-04 | best=True
+[2026-12-14 02:39:08] [INFO] EPOCH 013 | train_loss=0.345170 | val_mse=0.628774 | val_mae=0.522249 | lr=1.00e-04 | best=False
+[2026-12-14 02:39:17] [INFO] EPOCH 014 | train_loss=0.342568 | val_mse=0.631538 | val_mae=0.523905 | lr=1.00e-04 | best=False
+[2026-12-14 02:39:27] [INFO] EPOCH 015 | train_loss=0.340378 | val_mse=0.627768 | val_mae=0.521487 | lr=1.00e-04 | best=False
+[2026-12-14 02:39:35] [INFO] EPOCH 016 | train_loss=0.337875 | val_mse=0.625629 | val_mae=0.521118 | lr=1.00e-04 | best=True
+[2026-12-14 02:39:44] [INFO] EPOCH 017 | train_loss=0.335519 | val_mse=0.628596 | val_mae=0.522448 | lr=1.00e-04 | best=False
+[2026-12-14 02:39:53] [INFO] EPOCH 018 | train_loss=0.333516 | val_mse=0.630172 | val_mae=0.522818 | lr=1.00e-04 | best=False
+[2026-12-14 02:40:02] [INFO] EPOCH 019 | train_loss=0.331270 | val_mse=0.626867 | val_mae=0.521365 | lr=1.00e-04 | best=False
+[2026-12-14 02:40:11] [INFO] EPOCH 020 | train_loss=0.329395 | val_mse=0.629929 | val_mae=0.523180 | lr=1.00e-04 | best=False
+[2026-12-14 02:40:12] [INFO] Checkpoint saved: /content/drive/MyDrive/NCKH_K25/25DS026_ModernTCN/checkpoints/baseline_v1__ettm1__moderntcn__L96_H336__s2026.pt
+[2026-12-14 02:40:12] [INFO] FINISH run_id=baseline_v1__ettm1__moderntcn__L96_H336__s2026 | test_mse=0.407030 | test_mae=0.411339 | test_rmse=0.637989 | best_ep=16 | elapsed=179.81s

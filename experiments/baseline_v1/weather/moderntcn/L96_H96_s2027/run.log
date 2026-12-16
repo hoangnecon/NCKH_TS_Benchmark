@@ -1,0 +1,24 @@
+[2026-12-14 03:35:01] [INFO] START run_id=baseline_v1__weather__moderntcn__L96_H96__s2027 | official=True | owner=25DS026 | seed=2027 | git=614a48a0ce12 (dirty=False)
+[2026-12-14 03:35:01] [INFO] DATA dataset=weather | file=weather.csv | sha256=34ee981d0731... | split=custom_70_10_20 | windows=(tr=36696, va=5175, te=10444) | manifest_verified=True
+[2026-12-14 03:35:25] [INFO] EPOCH 001 | train_loss=0.522822 | val_mse=0.450229 | val_mae=0.307325 | lr=1.00e-04 | best=True
+[2026-12-14 03:35:48] [INFO] EPOCH 002 | train_loss=0.453405 | val_mse=0.408735 | val_mae=0.280317 | lr=1.00e-04 | best=True
+[2026-12-14 03:36:11] [INFO] EPOCH 003 | train_loss=0.425671 | val_mse=0.400091 | val_mae=0.274179 | lr=1.00e-04 | best=True
+[2026-12-14 03:36:35] [INFO] EPOCH 004 | train_loss=0.413806 | val_mse=0.395821 | val_mae=0.270473 | lr=1.00e-04 | best=True
+[2026-12-14 03:36:58] [INFO] EPOCH 005 | train_loss=0.406661 | val_mse=0.392568 | val_mae=0.265990 | lr=1.00e-04 | best=True
+[2026-12-14 03:37:22] [INFO] EPOCH 006 | train_loss=0.401092 | val_mse=0.390601 | val_mae=0.264395 | lr=1.00e-04 | best=True
+[2026-12-14 03:37:45] [INFO] EPOCH 007 | train_loss=0.396843 | val_mse=0.389346 | val_mae=0.263575 | lr=1.00e-04 | best=True
+[2026-12-14 03:38:08] [INFO] EPOCH 008 | train_loss=0.392505 | val_mse=0.387388 | val_mae=0.262244 | lr=1.00e-04 | best=True
+[2026-12-14 03:38:32] [INFO] EPOCH 009 | train_loss=0.388717 | val_mse=0.386183 | val_mae=0.262547 | lr=1.00e-04 | best=True
+[2026-12-14 03:38:55] [INFO] EPOCH 010 | train_loss=0.385535 | val_mse=0.384618 | val_mae=0.259562 | lr=1.00e-04 | best=True
+[2026-12-14 03:39:19] [INFO] EPOCH 011 | train_loss=0.382989 | val_mse=0.383635 | val_mae=0.258759 | lr=1.00e-04 | best=True
+[2026-12-14 03:39:42] [INFO] EPOCH 012 | train_loss=0.380671 | val_mse=0.383959 | val_mae=0.259088 | lr=1.00e-04 | best=False
+[2026-12-14 03:40:05] [INFO] EPOCH 013 | train_loss=0.377962 | val_mse=0.383211 | val_mae=0.258997 | lr=1.00e-04 | best=True
+[2026-12-14 03:40:29] [INFO] EPOCH 014 | train_loss=0.376131 | val_mse=0.382991 | val_mae=0.258436 | lr=1.00e-04 | best=True
+[2026-12-14 03:40:52] [INFO] EPOCH 015 | train_loss=0.373928 | val_mse=0.383085 | val_mae=0.258808 | lr=1.00e-04 | best=False
+[2026-12-14 03:41:15] [INFO] EPOCH 016 | train_loss=0.372035 | val_mse=0.384093 | val_mae=0.260046 | lr=1.00e-04 | best=False
+[2026-12-14 03:41:39] [INFO] EPOCH 017 | train_loss=0.370111 | val_mse=0.384449 | val_mae=0.259620 | lr=1.00e-04 | best=False
+[2026-12-14 03:42:02] [INFO] EPOCH 018 | train_loss=0.368389 | val_mse=0.383105 | val_mae=0.257740 | lr=1.00e-04 | best=False
+[2026-12-14 03:42:25] [INFO] EPOCH 019 | train_loss=0.365999 | val_mse=0.383444 | val_mae=0.257820 | lr=1.00e-04 | best=False
+[2026-12-14 03:42:25] [INFO] Early stopping at epoch 19
+[2026-12-14 03:42:27] [INFO] Checkpoint saved: /content/drive/MyDrive/NCKH_K25/25DS026_ModernTCN/checkpoints/baseline_v1__weather__moderntcn__L96_H96__s2027.pt
+[2026-12-14 03:42:27] [INFO] FINISH run_id=baseline_v1__weather__moderntcn__L96_H96__s2027 | test_mse=0.155576 | test_mae=0.203381 | test_rmse=0.394431 | best_ep=14 | elapsed=445.93s

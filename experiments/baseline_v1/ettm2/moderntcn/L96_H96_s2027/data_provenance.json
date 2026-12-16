@@ -1,0 +1,42 @@
+{
+  "dataset_key": "ettm2",
+  "file_name": "ETTm2.csv",
+  "sha256": "db973ca252c6410a30d0469b13d696cf919648d0f3fd588c60f03fdbdbadd1fd",
+  "manifest_verified": true,
+  "split_type": "ett_minute",
+  "total_rows": 69680,
+  "c_in": 7,
+  "columns": [
+    "HUFL",
+    "HULL",
+    "MUFL",
+    "MULL",
+    "LUFL",
+    "LULL",
+    "OT"
+  ],
+  "nan_count_before_fill": 0,
+  "nan_policy": "train_ffill_bfill_zero;post_train_causal_ffill",
+  "border1s": [
+    0,
+    34464,
+    45984
+  ],
+  "border2s": [
+    34560,
+    46080,
+    57600
+  ],
+  "scaler_fit_slice": [
+    0,
+    34560
+  ],
+  "train_windows": 34369,
+  "val_windows": 11425,
+  "test_windows": 11425,
+  "val_drop_last": false,
+  "test_drop_last": false,
+  "schema_version": "1.0",
+  "run_id": "baseline_v1__ettm2__moderntcn__L96_H96__s2027",
+  "recorded_at_utc": "2026-12-14T02:57:58Z"
+}
