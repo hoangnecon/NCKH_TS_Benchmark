@@ -1,0 +1,42 @@
+{
+  "dataset_key": "etth1",
+  "file_name": "ETTh1.csv",
+  "sha256": "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066",
+  "manifest_verified": true,
+  "split_type": "ett_hour",
+  "total_rows": 17420,
+  "c_in": 7,
+  "columns": [
+    "HUFL",
+    "HULL",
+    "MUFL",
+    "MULL",
+    "LUFL",
+    "LULL",
+    "OT"
+  ],
+  "nan_count_before_fill": 0,
+  "nan_policy": "train_ffill_bfill_zero;post_train_causal_ffill_train_mean",
+  "border1s": [
+    0,
+    8544,
+    11424
+  ],
+  "border2s": [
+    8640,
+    11520,
+    14400
+  ],
+  "scaler_fit_slice": [
+    0,
+    8640
+  ],
+  "train_windows": 8449,
+  "val_windows": 2785,
+  "test_windows": 2785,
+  "val_drop_last": false,
+  "test_drop_last": false,
+  "schema_version": "1.0",
+  "run_id": "baseline_v1__etth1__patchtst__L96_H96__s2028",
+  "recorded_at_utc": "2026-12-16T10:47:05Z"
+}
