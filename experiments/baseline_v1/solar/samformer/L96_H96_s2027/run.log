@@ -1,0 +1,22 @@
+[2026-12-18 08:32:00] [INFO] START run_id=baseline_v1__solar__samformer__L96_H96__s2027 | official=True | owner=25DS013 | seed=2027 | git=963b82735a1f (dirty=False)
+[2026-12-18 08:32:03] [INFO] DATA dataset=solar | file=solar_AL.txt | sha256=230327ef72d2... | split=custom_70_10_20 | windows=(tr=36601, va=5161, te=10417) | manifest_verified=True
+[2026-12-18 08:32:09] [INFO] MODEL samformer | params=22002 | c_in=137 | H=96 | batch_size=32 | device=cuda
+[2026-12-18 08:32:20] [INFO] EPOCH 001 | train_loss=0.309192 | val_mse=0.244527 | val_mae=0.302681 | lr=1.00e-03 | best=True
+[2026-12-18 08:32:30] [INFO] EPOCH 002 | train_loss=0.276979 | val_mse=0.236484 | val_mae=0.294206 | lr=1.00e-03 | best=True
+[2026-12-18 08:32:42] [INFO] EPOCH 003 | train_loss=0.271186 | val_mse=0.238255 | val_mae=0.292099 | lr=1.00e-03 | best=False
+[2026-12-18 08:32:53] [INFO] EPOCH 004 | train_loss=0.268769 | val_mse=0.234481 | val_mae=0.290379 | lr=1.00e-03 | best=True
+[2026-12-18 08:33:03] [INFO] EPOCH 005 | train_loss=0.267341 | val_mse=0.231780 | val_mae=0.289003 | lr=1.00e-03 | best=True
+[2026-12-18 08:33:14] [INFO] EPOCH 006 | train_loss=0.266294 | val_mse=0.229761 | val_mae=0.283759 | lr=1.00e-03 | best=True
+[2026-12-18 08:33:25] [INFO] EPOCH 007 | train_loss=0.265172 | val_mse=0.230581 | val_mae=0.290169 | lr=1.00e-03 | best=False
+[2026-12-18 08:33:36] [INFO] EPOCH 008 | train_loss=0.265039 | val_mse=0.227846 | val_mae=0.282409 | lr=1.00e-03 | best=True
+[2026-12-18 08:33:47] [INFO] EPOCH 009 | train_loss=0.265046 | val_mse=0.228827 | val_mae=0.283820 | lr=1.00e-03 | best=False
+[2026-12-18 08:33:57] [INFO] EPOCH 010 | train_loss=0.264538 | val_mse=0.227330 | val_mae=0.285313 | lr=1.00e-03 | best=True
+[2026-12-18 08:34:08] [INFO] EPOCH 011 | train_loss=0.264656 | val_mse=0.225484 | val_mae=0.280650 | lr=1.00e-03 | best=True
+[2026-12-18 08:34:19] [INFO] EPOCH 012 | train_loss=0.264102 | val_mse=0.228969 | val_mae=0.281880 | lr=1.00e-03 | best=False
+[2026-12-18 08:34:30] [INFO] EPOCH 013 | train_loss=0.263968 | val_mse=0.228360 | val_mae=0.281195 | lr=1.00e-03 | best=False
+[2026-12-18 08:34:40] [INFO] EPOCH 014 | train_loss=0.264202 | val_mse=0.226613 | val_mae=0.279069 | lr=1.00e-03 | best=False
+[2026-12-18 08:34:51] [INFO] EPOCH 015 | train_loss=0.263792 | val_mse=0.226705 | val_mae=0.279631 | lr=1.00e-03 | best=False
+[2026-12-18 08:35:02] [INFO] EPOCH 016 | train_loss=0.263171 | val_mse=0.227112 | val_mae=0.280931 | lr=1.00e-03 | best=False
+[2026-12-18 08:35:02] [INFO] EARLY STOP at epoch 16 (no val_mse improvement for 5 epochs).
+[2026-12-18 08:35:02] [INFO] Best weights also saved outside Git: /content/ckpt_solar/baseline_v1__solar__samformer__L96_H96__s2027.pt
+[2026-12-18 08:35:06] [INFO] FINISH run_id=baseline_v1__solar__samformer__L96_H96__s2027 | test_mse=0.271793 | test_mae=0.304114 | test_rmse=0.521338 | best_ep=11 | elapsed=186.12s

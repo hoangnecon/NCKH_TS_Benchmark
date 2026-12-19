@@ -1,0 +1,14 @@
+[2026-12-17 05:22:33] [INFO] START run_id=baseline_v1__weather__samformer__L96_H720__s2028 | official=True | owner=25DS013 | seed=2028 | git=10e4463328ff (dirty=False)
+[2026-12-17 05:22:33] [INFO] DATA dataset=weather | file=weather.csv | sha256=34ee981d0731... | split=custom_70_10_20 | windows=(tr=36072, va=4551, te=9820) | manifest_verified=True
+[2026-12-17 05:22:33] [INFO] MODEL samformer | params=82298 | c_in=21 | H=720 | batch_size=64 | device=cuda
+[2026-12-17 05:22:39] [INFO] EPOCH 001 | train_loss=0.753210 | val_mse=0.759475 | val_mae=0.488439 | lr=1.00e-03 | best=True
+[2026-12-17 05:22:44] [INFO] EPOCH 002 | train_loss=0.713825 | val_mse=0.748939 | val_mae=0.483826 | lr=1.00e-03 | best=True
+[2026-12-17 05:22:50] [INFO] EPOCH 003 | train_loss=0.703426 | val_mse=0.744618 | val_mae=0.482252 | lr=1.00e-03 | best=True
+[2026-12-17 05:22:56] [INFO] EPOCH 004 | train_loss=0.699741 | val_mse=0.745413 | val_mae=0.483051 | lr=1.00e-03 | best=False
+[2026-12-17 05:23:01] [INFO] EPOCH 005 | train_loss=0.698750 | val_mse=0.744837 | val_mae=0.483382 | lr=1.00e-03 | best=False
+[2026-12-17 05:23:07] [INFO] EPOCH 006 | train_loss=0.698264 | val_mse=0.746122 | val_mae=0.483585 | lr=1.00e-03 | best=False
+[2026-12-17 05:23:13] [INFO] EPOCH 007 | train_loss=0.697909 | val_mse=0.744696 | val_mae=0.484009 | lr=1.00e-03 | best=False
+[2026-12-17 05:23:18] [INFO] EPOCH 008 | train_loss=0.697837 | val_mse=0.745268 | val_mae=0.484756 | lr=1.00e-03 | best=False
+[2026-12-17 05:23:18] [INFO] EARLY STOP at epoch 8 (no val_mse improvement for 5 epochs).
+[2026-12-17 05:23:18] [INFO] Best weights also saved outside Git: /content/drive/MyDrive/04_25DS013_SAMformer/checkpoints/baseline_v1__weather__samformer__L96_H720__s2028.pt
+[2026-12-17 05:23:26] [INFO] FINISH run_id=baseline_v1__weather__samformer__L96_H720__s2028 | test_mse=0.360698 | test_mae=0.350487 | test_rmse=0.600582 | best_ep=3 | elapsed=52.90s

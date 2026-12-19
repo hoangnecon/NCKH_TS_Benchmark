@@ -1,0 +1,67 @@
+{
+  "dataset_key": "weather",
+  "file_name": "weather.csv",
+  "sha256": "34ee981d07313e51da2a50bb600072c8ae4a69cb4b0651f4cb93a069d7a2ba63",
+  "split_type": "custom_70_10_20",
+  "total_rows": 52696,
+  "c_in": 21,
+  "columns": [
+    "p (mbar)",
+    "T (degC)",
+    "Tpot (K)",
+    "Tdew (degC)",
+    "rh (%)",
+    "VPmax (mbar)",
+    "VPact (mbar)",
+    "VPdef (mbar)",
+    "sh (g/kg)",
+    "H2OC (mmol/mol)",
+    "rho (g/m**3)",
+    "wv (m/s)",
+    "max. wv (m/s)",
+    "wd (deg)",
+    "rain (mm)",
+    "raining (s)",
+    "SWDR (W/m�)",
+    "PAR (�mol/m�/s)",
+    "max. PAR (�mol/m�/s)",
+    "Tlog (degC)",
+    "OT"
+  ],
+  "nan_count_before_fill": 0,
+  "nan_policy": "inf->NaN; train slice [0:train_end]: ffill -> bfill (bounded inside train) -> 0.0; post-train slice [train_end:T]: causal ffill seeded from last imputed train row (fallback train column means); no bfill across/inside val/test; no dropna",
+  "border1s": [
+    0,
+    36791,
+    42061
+  ],
+  "border2s": [
+    36887,
+    42157,
+    52696
+  ],
+  "scaler_fit_slice": [
+    0,
+    36887
+  ],
+  "train_windows": 36456,
+  "val_windows": 4935,
+  "test_windows": 10204,
+  "val_drop_last": false,
+  "test_drop_last": false,
+  "seq_len": 96,
+  "pred_len": 336,
+  "batch_size": 64,
+  "seed": 2026,
+  "scaler": {
+    "type": "StandardScaler",
+    "ddof": 0,
+    "fit_rows": 36887
+  },
+  "train_drop_last": true,
+  "manifest_verified": true,
+  "manifest_nan_count_match": true,
+  "schema_version": "1.0",
+  "run_id": "baseline_v1__weather__samformer__L96_H336__s2026",
+  "recorded_at_utc": "2026-12-17T05:15:22Z"
+}

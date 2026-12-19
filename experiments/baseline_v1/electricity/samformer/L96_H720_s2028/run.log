@@ -1,0 +1,18 @@
+[2026-12-17 05:55:01] [INFO] START run_id=baseline_v1__electricity__samformer__L96_H720__s2028 | official=True | owner=25DS013 | seed=2028 | git=10e4463328ff (dirty=False)
+[2026-12-17 05:55:04] [INFO] DATA dataset=electricity | file=electricity.csv | sha256=7e45845d54c5... | split=custom_70_10_20 | windows=(tr=17597, va=1913, te=4541) | manifest_verified=True
+[2026-12-17 05:55:04] [INFO] MODEL samformer | params=82898 | c_in=321 | H=720 | batch_size=16 | device=cuda
+[2026-12-17 05:55:24] [INFO] EPOCH 001 | train_loss=0.303029 | val_mse=0.229513 | val_mae=0.304480 | lr=1.00e-03 | best=True
+[2026-12-17 05:55:43] [INFO] EPOCH 002 | train_loss=0.272447 | val_mse=0.226469 | val_mae=0.299674 | lr=1.00e-03 | best=True
+[2026-12-17 05:56:03] [INFO] EPOCH 003 | train_loss=0.270145 | val_mse=0.224424 | val_mae=0.297190 | lr=1.00e-03 | best=True
+[2026-12-17 05:56:23] [INFO] EPOCH 004 | train_loss=0.269515 | val_mse=0.225578 | val_mae=0.297167 | lr=1.00e-03 | best=False
+[2026-12-17 05:56:42] [INFO] EPOCH 005 | train_loss=0.268760 | val_mse=0.224596 | val_mae=0.297071 | lr=1.00e-03 | best=False
+[2026-12-17 05:57:02] [INFO] EPOCH 006 | train_loss=0.268134 | val_mse=0.224523 | val_mae=0.296606 | lr=1.00e-03 | best=False
+[2026-12-17 05:57:22] [INFO] EPOCH 007 | train_loss=0.267896 | val_mse=0.222924 | val_mae=0.295743 | lr=1.00e-03 | best=True
+[2026-12-17 05:57:41] [INFO] EPOCH 008 | train_loss=0.267899 | val_mse=0.224693 | val_mae=0.295302 | lr=1.00e-03 | best=False
+[2026-12-17 05:58:01] [INFO] EPOCH 009 | train_loss=0.267803 | val_mse=0.223523 | val_mae=0.295618 | lr=1.00e-03 | best=False
+[2026-12-17 05:58:21] [INFO] EPOCH 010 | train_loss=0.267584 | val_mse=0.224250 | val_mae=0.296114 | lr=1.00e-03 | best=False
+[2026-12-17 05:58:40] [INFO] EPOCH 011 | train_loss=0.267080 | val_mse=0.223961 | val_mae=0.297630 | lr=1.00e-03 | best=False
+[2026-12-17 05:59:00] [INFO] EPOCH 012 | train_loss=0.266885 | val_mse=0.223583 | val_mae=0.295051 | lr=1.00e-03 | best=False
+[2026-12-17 05:59:00] [INFO] EARLY STOP at epoch 12 (no val_mse improvement for 5 epochs).
+[2026-12-17 05:59:00] [INFO] Best weights also saved outside Git: /content/drive/MyDrive/04_25DS013_SAMformer/checkpoints/baseline_v1__electricity__samformer__L96_H720__s2028.pt
+[2026-12-17 05:59:40] [INFO] FINISH run_id=baseline_v1__electricity__samformer__L96_H720__s2028 | test_mse=0.255351 | test_mae=0.327662 | test_rmse=0.505323 | best_ep=7 | elapsed=279.03s

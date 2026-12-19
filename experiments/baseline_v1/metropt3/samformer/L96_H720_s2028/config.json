@@ -1,0 +1,61 @@
+{
+  "exp_group": "baseline_v1",
+  "dataset": "metropt3",
+  "model": "samformer",
+  "seq_len": 96,
+  "pred_len": 720,
+  "seed": 2028,
+  "owner": "25DS013",
+  "is_official": true,
+  "save_checkpoint": false,
+  "baseline_repo_url": "https://github.com/romilbert/samformer",
+  "baseline_repo_commit": "71f10eaa696f2a098798779ee14b6ecd6b69bcd9",
+  "hyperparams": {
+    "batch_size": 64,
+    "optimizer": "AdamW+SAM",
+    "base_optimizer": "AdamW",
+    "scheduler": "none",
+    "loss": "mse",
+    "precision": "fp32",
+    "max_epochs": 20,
+    "patience": 5,
+    "grad_clip": 1.0,
+    "revin": true,
+    "architecture": "channel-wise attention (1 layer) + linear forecaster",
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "rho": 0.5,
+    "sam_adaptive": false,
+    "hid_dim": 16,
+    "use_revin": true
+  },
+  "tags": [
+    "M2_full"
+  ],
+  "notes": "SAMformer (upstream 2-step SAM wrapper, AdamW base) on 1x Tesla T4",
+  "schema_version": "1.0",
+  "run_id": "baseline_v1__metropt3__samformer__L96_H720__s2028",
+  "official_seeds_policy": [
+    2026,
+    2027,
+    2028
+  ],
+  "official_horizons_policy": [
+    96,
+    336,
+    720
+  ],
+  "created_at_utc": "2026-12-17T04:59:25Z",
+  "environment": {
+    "git_commit": "10e4463328ff",
+    "git_dirty": false,
+    "python_version": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch_version": "2.14.1+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "gpu_total_mem_mb": 14912.7
+  }
+}

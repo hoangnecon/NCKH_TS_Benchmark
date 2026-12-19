@@ -1,0 +1,13 @@
+[2026-12-17 04:34:32] [INFO] START run_id=baseline_v1__etth2__samformer__L96_H720__s2026 | official=True | owner=25DS013 | seed=2026 | git=10e4463328ff (dirty=False)
+[2026-12-17 04:34:32] [INFO] DATA dataset=etth2 | file=ETTh2.csv | sha256=a3dc2c597b92... | split=ett_hour | windows=(tr=7825, va=2161, te=2161) | manifest_verified=True
+[2026-12-17 04:34:32] [INFO] MODEL samformer | params=82270 | c_in=7 | H=720 | batch_size=64 | device=cuda
+[2026-12-17 04:34:33] [INFO] EPOCH 001 | train_loss=0.880625 | val_mse=0.630178 | val_mae=0.550397 | lr=1.00e-03 | best=True
+[2026-12-17 04:34:34] [INFO] EPOCH 002 | train_loss=0.850358 | val_mse=0.622039 | val_mae=0.545455 | lr=1.00e-03 | best=True
+[2026-12-17 04:34:35] [INFO] EPOCH 003 | train_loss=0.839587 | val_mse=0.624636 | val_mae=0.546127 | lr=1.00e-03 | best=False
+[2026-12-17 04:34:36] [INFO] EPOCH 004 | train_loss=0.829919 | val_mse=0.628333 | val_mae=0.547766 | lr=1.00e-03 | best=False
+[2026-12-17 04:34:37] [INFO] EPOCH 005 | train_loss=0.823434 | val_mse=0.630332 | val_mae=0.548918 | lr=1.00e-03 | best=False
+[2026-12-17 04:34:38] [INFO] EPOCH 006 | train_loss=0.822037 | val_mse=0.630661 | val_mae=0.549366 | lr=1.00e-03 | best=False
+[2026-12-17 04:34:39] [INFO] EPOCH 007 | train_loss=0.818435 | val_mse=0.634968 | val_mae=0.552344 | lr=1.00e-03 | best=False
+[2026-12-17 04:34:39] [INFO] EARLY STOP at epoch 7 (no val_mse improvement for 5 epochs).
+[2026-12-17 04:34:39] [INFO] Best weights also saved outside Git: /content/drive/MyDrive/04_25DS013_SAMformer/checkpoints/baseline_v1__etth2__samformer__L96_H720__s2026.pt
+[2026-12-17 04:34:40] [INFO] FINISH run_id=baseline_v1__etth2__samformer__L96_H720__s2026 | test_mse=0.434171 | test_mae=0.448711 | test_rmse=0.658917 | best_ep=2 | elapsed=8.35s
