@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0",
+  "run_id": "baseline_v1__metropt3__patchtst__L96_H336__s2028",
+  "status": "completed",
+  "started_at_utc": "2026-12-19T02:21:44Z",
+  "finished_at_utc": "2026-12-19T02:22:44Z",
+  "elapsed_sec": 60.121,
+  "error_message": null,
+  "test_mse": 0.7768481751771895,
+  "test_mae": 0.6881177073203112,
+  "test_rmse": 0.881389910979919,
+  "error_quantiles": {
+    "abs_p50": 0.5910303592681885,
+    "abs_p90": 1.3782566308975222,
+    "abs_p95": 1.6888588130474074,
+    "abs_p99": 2.592335813045502,
+    "sq_p50": 0.34931688557668394,
+    "sq_p90": 1.8995913406129885,
+    "sq_p95": 2.852244090407898,
+    "sq_p99": 6.720204967598283
+  },
+  "quantiles_exact": false,
+  "per_channel": {
+    "n_channels": 6,
+    "mse_summary": {
+      "min": 0.380654,
+      "p10": 0.427227,
+      "p25": 0.535924,
+      "p50": 0.789643,
+      "p75": 1.0192,
+      "p90": 1.113674,
+      "p95": 1.133876,
+      "p99": 1.150038,
+      "max": 1.154079,
+      "mean": 0.776848,
+      "std": 0.2853
+    },
+    "mae_summary": {
+      "min": 0.483,
+      "p10": 0.494671,
+      "p25": 0.54423,
+      "p50": 0.695245,
+      "p75": 0.788982,
+      "p90": 0.874437,
+      "p95": 0.907768,
+      "p99": 0.934432,
+      "max": 0.941098,
+      "mean": 0.688118,
+      "std": 0.161413
+    },
+    "worst_5": [
+      {
+        "ch": 5,
+        "name": "Motor_current",
+        "mse": 1.154079,
+        "mae": 0.941098
+      },
+      {
+        "ch": 0,
+        "name": "TP2",
+        "mse": 1.073269,
+        "mae": 0.807777
+      },
+      {
+        "ch": 2,
+        "name": "H1",
+        "mse": 0.856993,
+        "mae": 0.732596
+      },
+      {
+        "ch": 4,
+        "name": "Oil_temperature",
+        "mse": 0.722294,
+        "mae": 0.657894
+      },
+      {
+        "ch": 3,
+        "name": "DV_pressure",
+        "mse": 0.473801,
+        "mae": 0.483
+      }
+    ],
+    "best_5": [
+      {
+        "ch": 1,
+        "name": "TP3",
+        "mse": 0.380654,
+        "mae": 0.506342
+      },
+      {
+        "ch": 3,
+        "name": "DV_pressure",
+        "mse": 0.473801,
+        "mae": 0.483
+      },
+      {
+        "ch": 4,
+        "name": "Oil_temperature",
+        "mse": 0.722294,
+        "mae": 0.657894
+      },
+      {
+        "ch": 2,
+        "name": "H1",
+        "mse": 0.856993,
+        "mae": 0.732596
+      },
+      {
+        "ch": 0,
+        "name": "TP2",
+        "mse": 1.073269,
+        "mae": 0.807777
+      }
+    ],
+    "mse_by_channel": {
+      "TP2": 1.073269,
+      "TP3": 0.380654,
+      "H1": 0.856993,
+      "DV_pressure": 0.473801,
+      "Oil_temperature": 0.722294,
+      "Motor_current": 1.154079
+    },
+    "mae_by_channel": {
+      "TP2": 0.807777,
+      "TP3": 0.506342,
+      "H1": 0.732596,
+      "DV_pressure": 0.483,
+      "Oil_temperature": 0.657894,
+      "Motor_current": 0.941098
+    }
+  },
+  "horizon_profile": {
+    "horizon": 336,
+    "q1_mse": 0.719849,
+    "q2_mse": 0.84842,
+    "q3_mse": 0.759825,
+    "q4_mse": 0.779299,
+    "q1_mae": 0.651518,
+    "q2_mae": 0.731828,
+    "q3_mae": 0.677261,
+    "q4_mae": 0.691863,
+    "degradation_q4_over_q1": 1.0826
+  },
+  "window_error_stats": {
+    "n_windows": 3226,
+    "mse_summary": {
+      "min": 0.40478,
+      "p10": 0.577282,
+      "p25": 0.643775,
+      "p50": 0.745552,
+      "p75": 0.870364,
+      "p90": 1.039555,
+      "p95": 1.160925,
+      "p99": 1.291931,
+      "max": 1.686264,
+      "mean": 0.776848,
+      "std": 0.186339
+    },
+    "worst_5_windows": [
+      {
+        "window_idx": 2803,
+        "mse": 1.686264
+      },
+      {
+        "window_idx": 2804,
+        "mse": 1.631221
+      },
+      {
+        "window_idx": 2799,
+        "mse": 1.466651
+      },
+      {
+        "window_idx": 2795,
+        "mse": 1.453531
+      },
+      {
+        "window_idx": 2800,
+        "mse": 1.451239
+      }
+    ]
+  },
+  "n_test_samples": 3226,
+  "best_epoch": 20,
+  "best_val_mse": 0.6594760911807087,
+  "epochs_ran": 20,
+  "efficiency": {
+    "params": 81491,
+    "macs": 1594368,
+    "peak_vram_mb": 50.9219,
+    "sec_per_epoch": 2.8673,
+    "ms_per_batch": 3.7181
+  }
+}

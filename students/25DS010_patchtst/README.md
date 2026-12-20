@@ -112,18 +112,21 @@ python -B students/25DS010_patchtst/run_benchmark.py \
 
 ## 5. Self-Check Logs and Submission
 
+With the six approved M1 logs and the 66 new M2 logs restored under `experiments/baseline_v1/`, regenerate the M2 report without retraining. Keep the M1 logs unchanged.
+
 ```bash
-python -B -m pytest tests/test_public_ssot.py
+python -B -m unittest tests/test_public_ssot.py
+python -B students/25DS010_patchtst/run_benchmark.py --report_only --milestone M2_full --manifest data/data_manifest.json
 python -B scripts/validate_and_aggregate.py --exp_dir experiments/baseline_v1 --model patchtst --manifest data/data_manifest.json --require_official --require_quantiles --require_diagnostics --require_baseline_provenance --no_write --strict
-python -B scripts/check_submission_format.py --student_dir students/25DS010_patchtst --exp_dir experiments/baseline_v1 --data_dir data --dataset etth1 --manifest data/data_manifest.json --milestone M1_smoke --strict
+python -B scripts/check_submission_format.py --student_dir students/25DS010_patchtst --exp_dir experiments/baseline_v1 --data_dir data --dataset etth1 --manifest data/data_manifest.json --milestone M2_full --strict
 ```
 
 ## 6. Commit, Push & Open Pull Request
 
 ```bash
 git status   # verify only students/25DS010_patchtst/ and experiments/baseline_v1/ are touched
-git add students/25DS010_patchtst/ experiments/baseline_v1/
-git commit -m "feat(patchtst): submit M1_smoke benchmark and REPORT.md"
+git add students/25DS010_patchtst/ experiments/baseline_v1/*/patchtst/
+git commit -m "feat(patchtst): submit M2_full benchmark and REPORT.md"
 git push -u origin bench/25DS010-patchtst
 ```
 

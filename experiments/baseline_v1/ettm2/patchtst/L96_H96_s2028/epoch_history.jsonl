@@ -1,0 +1,10 @@
+{"epoch": 1, "train_loss": 0.27259566614081737, "val_mse": 0.13132923913685376, "val_mae": 0.2525728109756081, "lr": 0.0001, "epoch_time_s": 9.0089, "is_best": true, "grad_norm": 0.090746, "gpu_mem_mb": 54.0469}
+{"epoch": 2, "train_loss": 0.24548733434197623, "val_mse": 0.12985532999432675, "val_mae": 0.2501659698460445, "lr": 0.0001, "epoch_time_s": 9.696, "is_best": true, "grad_norm": 0.084261, "gpu_mem_mb": 54.0469}
+{"epoch": 3, "train_loss": 0.2401238158761456, "val_mse": 0.12929422743833918, "val_mae": 0.24918037243936594, "lr": 0.0001, "epoch_time_s": 9.4719, "is_best": true, "grad_norm": 0.084117, "gpu_mem_mb": 54.0469}
+{"epoch": 4, "train_loss": 0.23748160148077616, "val_mse": 0.12917752998141424, "val_mae": 0.24895345074005526, "lr": 0.0001, "epoch_time_s": 8.8247, "is_best": true, "grad_norm": 0.081603, "gpu_mem_mb": 54.0469}
+{"epoch": 5, "train_loss": 0.23563002814405234, "val_mse": 0.12792984919016043, "val_mae": 0.2470739222807593, "lr": 0.0001, "epoch_time_s": 9.671, "is_best": true, "grad_norm": 0.08198, "gpu_mem_mb": 54.0469}
+{"epoch": 6, "train_loss": 0.23458424267433653, "val_mse": 0.12842771053566723, "val_mae": 0.24756752840458318, "lr": 0.0001, "epoch_time_s": 9.3568, "is_best": false, "grad_norm": 0.08159, "gpu_mem_mb": 54.0469}
+{"epoch": 7, "train_loss": 0.23365542832311084, "val_mse": 0.12836976555599602, "val_mae": 0.2477440822209564, "lr": 0.0001, "epoch_time_s": 9.0547, "is_best": false, "grad_norm": 0.082084, "gpu_mem_mb": 54.0469}
+{"epoch": 8, "train_loss": 0.23245439270521676, "val_mse": 0.12794537666046416, "val_mae": 0.2469551425444075, "lr": 0.0001, "epoch_time_s": 9.8982, "is_best": false, "grad_norm": 0.084836, "gpu_mem_mb": 54.0469}
+{"epoch": 9, "train_loss": 0.23182453654942345, "val_mse": 0.1284023710808168, "val_mae": 0.24758882106605565, "lr": 0.0001, "epoch_time_s": 8.3898, "is_best": false, "grad_norm": 0.086219, "gpu_mem_mb": 54.0469}
+{"epoch": 10, "train_loss": 0.2310813668719883, "val_mse": 0.12837651267542402, "val_mae": 0.2474660631762017, "lr": 0.0001, "epoch_time_s": 9.5087, "is_best": false, "grad_norm": 0.087081, "gpu_mem_mb": 54.0469}

@@ -75,7 +75,7 @@ DEFAULT_DEV_GROUP = "dev_25ds010"
 # Format: (dataset_key, horizon) -> {"p42": (mse, mae), "p64": (mse, mae)}
 # where PatchTST/42 uses L=336 and PatchTST/64 uses L=512 (patch_len=16, stride=8).
 # Note: metropt3 and solar are not evaluated in Nie et al. (ICLR 2023).
-PATCHTST_PAPER_URL = "https://arxiv.org/abs/2211.14730"
+PATCHTST_PAPER_URL = "https://arxiv.org/pdf/2211.14730v2#page=7"
 PATCHTST_PAPER_CITATION = (
     "Nie, Y., Nguyen, N. H., Sinthong, P., & Kalagnanam, J. (2023). "
     "*A Time Series is Worth 64 Words: Long-term Forecasting with Transformers*. "
@@ -677,8 +677,14 @@ def update_report_from_logs(
         arts = [run_artifacts[r["run_id"]] for r in recs]
 
         sha12 = str(g["data_sha256"])[:12]
-        mse_str = f"{float(g['test_mse_mean']):.4f} ± {float(g['test_mse_std']):.4f}"
-        mae_str = f"{float(g['test_mae_mean']):.4f} ± {float(g['test_mae_std']):.4f}"
+        # The validator's grouped means and stds are rounded for its own output.
+        # Compute from the full-precision run records so the report rounds only once.
+        mse_values = [float(r["test_mse"]) for r in recs]
+        mae_values = [float(r["test_mae"]) for r in recs]
+        mse_std = statistics.stdev(mse_values) if len(mse_values) > 1 else 0.0
+        mae_std = statistics.stdev(mae_values) if len(mae_values) > 1 else 0.0
+        mse_str = f"{statistics.mean(mse_values):.4f} ± {mse_std:.4f}"
+        mae_str = f"{statistics.mean(mae_values):.4f} ± {mae_std:.4f}"
         quant_rows.append(
             f"| `{ds}` | {slen} | {plen} | {mse_str} | {mae_str} | `{g['n_seeds']}/3` | `{sha12}` |"
         )
@@ -843,7 +849,7 @@ def update_report_from_logs(
         "",
         "### 5.2. Comparison with Published Paper Results (Table 3)",
         f"- Reference: {PATCHTST_PAPER_CITATION}",
-        f"- Published Table 3 reports **PatchTST/42** (`L=336`, 42 patches) and **PatchTST/64** (`L=512`, 64 patches) with `patch_len=16`, `stride=8`, `train_epochs=100`, `batch_size=128`. Because this benchmark locks lookback `L=96` (12 patches), `max_epochs=20`, `patience=5`, locked per-dataset batch sizes (`64/32/16`), and 3-seed `mean ± std`, higher error at `L=96` is expected due to the shorter historical context window and 20-epoch cap.{paper_note_extra}",
+        f"- Table 3 (PDF page 7) reports **PatchTST/42** (`L=336`) and **PatchTST/64** (`L=512`), both with patch length 16 and stride 8. Our benchmark uses `L=96`, a 20-epoch cap, and per-dataset batch sizes. These are published reference results, not a controlled reproduction; differences cannot be attributed to lookback alone.{paper_note_extra}",
         "",
         "| Dataset | H | Ours (`L=96`) MSE | Ours (`L=96`) MAE | Paper PatchTST/42 (`L=336`) MSE / MAE | Paper PatchTST/64 (`L=512`) MSE / MAE |",
         "| :--- | :---: | :---: | :---: | :---: | :---: |",
