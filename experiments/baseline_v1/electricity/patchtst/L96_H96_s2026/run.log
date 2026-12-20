@@ -1,0 +1,22 @@
+[2026-12-18 11:37:44] [INFO] START run_id=baseline_v1__electricity__patchtst__L96_H96__s2026 | official=True | owner=25DS010 | seed=2026 | git=b727b0e50733 (dirty=False)
+[2026-12-18 11:37:46] [INFO] DATA dataset=electricity | file=electricity.csv | sha256=7e45845d54c5... | split=custom_70_10_20 | windows=(tr=18221, va=2537, te=5165) | manifest_verified=True
+[2026-12-18 11:38:38] [INFO] EPOCH 001 | train_loss=0.339754 | val_mse=0.203000 | val_mae=0.291503 | lr=1.00e-04 | best=True
+[2026-12-18 11:39:25] [INFO] EPOCH 002 | train_loss=0.243744 | val_mse=0.191335 | val_mae=0.278612 | lr=1.00e-04 | best=True
+[2026-12-18 11:40:13] [INFO] EPOCH 003 | train_loss=0.231657 | val_mse=0.185926 | val_mae=0.272162 | lr=1.00e-04 | best=True
+[2026-12-18 11:41:02] [INFO] EPOCH 004 | train_loss=0.225559 | val_mse=0.182475 | val_mae=0.267872 | lr=1.00e-04 | best=True
+[2026-12-18 11:41:51] [INFO] EPOCH 005 | train_loss=0.221924 | val_mse=0.180326 | val_mae=0.265557 | lr=1.00e-04 | best=True
+[2026-12-18 11:42:39] [INFO] EPOCH 006 | train_loss=0.219586 | val_mse=0.179008 | val_mae=0.263011 | lr=1.00e-04 | best=True
+[2026-12-18 11:43:28] [INFO] EPOCH 007 | train_loss=0.217701 | val_mse=0.177915 | val_mae=0.261899 | lr=1.00e-04 | best=True
+[2026-12-18 11:44:18] [INFO] EPOCH 008 | train_loss=0.216299 | val_mse=0.176964 | val_mae=0.261929 | lr=1.00e-04 | best=True
+[2026-12-18 11:45:07] [INFO] EPOCH 009 | train_loss=0.214928 | val_mse=0.176355 | val_mae=0.260571 | lr=1.00e-04 | best=True
+[2026-12-18 11:45:56] [INFO] EPOCH 010 | train_loss=0.213739 | val_mse=0.175540 | val_mae=0.260339 | lr=1.00e-04 | best=True
+[2026-12-18 11:46:45] [INFO] EPOCH 011 | train_loss=0.212724 | val_mse=0.175203 | val_mae=0.260129 | lr=1.00e-04 | best=True
+[2026-12-18 11:47:34] [INFO] EPOCH 012 | train_loss=0.211914 | val_mse=0.175066 | val_mae=0.260596 | lr=1.00e-04 | best=True
+[2026-12-18 11:48:23] [INFO] EPOCH 013 | train_loss=0.211136 | val_mse=0.175501 | val_mae=0.262174 | lr=1.00e-04 | best=False
+[2026-12-18 11:49:12] [INFO] EPOCH 014 | train_loss=0.210510 | val_mse=0.175658 | val_mae=0.262589 | lr=1.00e-04 | best=False
+[2026-12-18 11:50:01] [INFO] EPOCH 015 | train_loss=0.209839 | val_mse=0.175506 | val_mae=0.262935 | lr=1.00e-04 | best=False
+[2026-12-18 11:50:50] [INFO] EPOCH 016 | train_loss=0.209317 | val_mse=0.176653 | val_mae=0.266242 | lr=1.00e-04 | best=False
+[2026-12-18 11:51:39] [INFO] EPOCH 017 | train_loss=0.208770 | val_mse=0.176342 | val_mae=0.265919 | lr=1.00e-04 | best=False
+[2026-12-18 11:51:39] [INFO] Early stopping triggered at epoch 17 (best_epoch=12, best_val_mse=0.175066).
+[2026-12-18 11:51:48] [INFO] External checkpoint saved: /content/drive/.shortcut-targets-by-id/1LuUgSZdKKKZeRgL-CSQn_upqTMp16rpj/NCKH_K25_TS_Benchmark/01_25DS010_PatchTST/checkpoints/baseline_v1__electricity__patchtst__L96_H96__s2026.pt
+[2026-12-18 11:51:48] [INFO] FINISH run_id=baseline_v1__electricity__patchtst__L96_H96__s2026 | test_mse=0.197268 | test_mae=0.283005 | test_rmse=0.444149 | best_ep=12 | elapsed=844.83s

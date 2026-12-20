@@ -1,0 +1,16 @@
+[2026-12-19 02:53:22] [INFO] START run_id=baseline_v1__ettm2__patchtst__L96_H336__s2026 | official=True | owner=25DS010 | seed=2026 | git=b727b0e50733 (dirty=False)
+[2026-12-19 02:53:22] [INFO] DATA dataset=ettm2 | file=ETTm2.csv | sha256=db973ca252c6... | split=ett_minute | windows=(tr=34129, va=11185, te=11185) | manifest_verified=True
+[2026-12-19 02:53:32] [INFO] EPOCH 001 | train_loss=0.470268 | val_mse=0.221047 | val_mae=0.323554 | lr=1.00e-04 | best=True
+[2026-12-19 02:53:42] [INFO] EPOCH 002 | train_loss=0.447219 | val_mse=0.219334 | val_mae=0.322182 | lr=1.00e-04 | best=True
+[2026-12-19 02:53:52] [INFO] EPOCH 003 | train_loss=0.442396 | val_mse=0.218036 | val_mae=0.320609 | lr=1.00e-04 | best=True
+[2026-12-19 02:54:02] [INFO] EPOCH 004 | train_loss=0.439998 | val_mse=0.218126 | val_mae=0.320841 | lr=1.00e-04 | best=False
+[2026-12-19 02:54:12] [INFO] EPOCH 005 | train_loss=0.437268 | val_mse=0.218374 | val_mae=0.321251 | lr=1.00e-04 | best=False
+[2026-12-19 02:54:22] [INFO] EPOCH 006 | train_loss=0.434694 | val_mse=0.217624 | val_mae=0.320307 | lr=1.00e-04 | best=True
+[2026-12-19 02:54:32] [INFO] EPOCH 007 | train_loss=0.432922 | val_mse=0.218254 | val_mae=0.320794 | lr=1.00e-04 | best=False
+[2026-12-19 02:54:41] [INFO] EPOCH 008 | train_loss=0.432131 | val_mse=0.218222 | val_mae=0.320730 | lr=1.00e-04 | best=False
+[2026-12-19 02:54:50] [INFO] EPOCH 009 | train_loss=0.430771 | val_mse=0.218210 | val_mae=0.320678 | lr=1.00e-04 | best=False
+[2026-12-19 02:55:00] [INFO] EPOCH 010 | train_loss=0.429923 | val_mse=0.218285 | val_mae=0.320810 | lr=1.00e-04 | best=False
+[2026-12-19 02:55:10] [INFO] EPOCH 011 | train_loss=0.428729 | val_mse=0.218340 | val_mae=0.320682 | lr=1.00e-04 | best=False
+[2026-12-19 02:55:10] [INFO] Early stopping triggered at epoch 11 (best_epoch=6, best_val_mse=0.217624).
+[2026-12-19 02:55:12] [INFO] External checkpoint saved: /content/drive/.shortcut-targets-by-id/1LuUgSZdKKKZeRgL-CSQn_upqTMp16rpj/NCKH_K25_TS_Benchmark/01_25DS010_PatchTST/checkpoints/baseline_v1__ettm2__patchtst__L96_H336__s2026.pt
+[2026-12-19 02:55:12] [INFO] FINISH run_id=baseline_v1__ettm2__patchtst__L96_H336__s2026 | test_mse=0.302353 | test_mae=0.340177 | test_rmse=0.549866 | best_ep=6 | elapsed=110.50s
