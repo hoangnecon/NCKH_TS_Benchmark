@@ -1,0 +1,16 @@
+[2026-12-17 03:37:14] [INFO] START run_id=baseline_v1__solar__itransformer__L96_H96__s2028 | official=True | owner=25DS024 | seed=2028 | git=963b82735a1f (dirty=False)
+[2026-12-17 03:37:16] [INFO] DATA dataset=solar | file=solar_AL.txt | sha256=230327ef72d2... | split=custom_70_10_20 | windows=(tr=36601, va=5161, te=10417) | manifest_verified=True
+[2026-12-17 03:38:42] [INFO] EPOCH 001 | train_loss=0.257057 | val_mse=0.180320 | val_mae=0.245609 | lr=1.00e-04 | best=True
+[2026-12-17 03:40:07] [INFO] EPOCH 002 | train_loss=0.215750 | val_mse=0.164852 | val_mae=0.230175 | lr=1.00e-04 | best=True
+[2026-12-17 03:41:31] [INFO] EPOCH 003 | train_loss=0.201320 | val_mse=0.162763 | val_mae=0.223944 | lr=1.00e-04 | best=True
+[2026-12-17 03:42:57] [INFO] EPOCH 004 | train_loss=0.192885 | val_mse=0.161951 | val_mae=0.223419 | lr=1.00e-04 | best=True
+[2026-12-17 03:44:22] [INFO] EPOCH 005 | train_loss=0.186505 | val_mse=0.162946 | val_mae=0.221752 | lr=1.00e-04 | best=False
+[2026-12-17 03:45:47] [INFO] EPOCH 006 | train_loss=0.181148 | val_mse=0.161382 | val_mae=0.229563 | lr=1.00e-04 | best=True
+[2026-12-17 03:47:13] [INFO] EPOCH 007 | train_loss=0.177200 | val_mse=0.163624 | val_mae=0.222395 | lr=1.00e-04 | best=False
+[2026-12-17 03:48:38] [INFO] EPOCH 008 | train_loss=0.172880 | val_mse=0.156558 | val_mae=0.216150 | lr=1.00e-04 | best=True
+[2026-12-17 03:50:03] [INFO] EPOCH 009 | train_loss=0.169041 | val_mse=0.158798 | val_mae=0.213966 | lr=1.00e-04 | best=False
+[2026-12-17 03:51:28] [INFO] EPOCH 010 | train_loss=0.165480 | val_mse=0.160283 | val_mae=0.220718 | lr=1.00e-04 | best=False
+[2026-12-17 03:52:53] [INFO] EPOCH 011 | train_loss=0.162153 | val_mse=0.161156 | val_mae=0.222968 | lr=1.00e-04 | best=False
+[2026-12-17 03:54:18] [INFO] EPOCH 012 | train_loss=0.158543 | val_mse=0.164829 | val_mae=0.220676 | lr=1.00e-04 | best=False
+[2026-12-17 03:55:44] [INFO] EPOCH 013 | train_loss=0.155297 | val_mse=0.164976 | val_mae=0.220332 | lr=1.00e-04 | best=False
+[2026-12-17 03:55:54] [INFO] FINISH run_id=baseline_v1__solar__itransformer__L96_H96__s2028 | test_mse=0.211084 | test_mae=0.245926 | test_rmse=0.459439 | best_ep=8 | elapsed=1120.51s

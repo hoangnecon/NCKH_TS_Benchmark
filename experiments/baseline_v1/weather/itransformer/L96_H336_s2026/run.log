@@ -1,0 +1,12 @@
+[2026-12-17 02:37:51] [INFO] START run_id=baseline_v1__weather__itransformer__L96_H336__s2026 | official=True | owner=25DS024 | seed=2026 | git=963b82735a1f (dirty=False)
+[2026-12-17 02:37:51] [INFO] DATA dataset=weather | file=weather.csv | sha256=34ee981d0731... | split=custom_70_10_20 | windows=(tr=36456, va=4935, te=10204) | manifest_verified=True
+[2026-12-17 02:38:09] [INFO] EPOCH 001 | train_loss=0.645595 | val_mse=0.615265 | val_mae=0.405059 | lr=1.00e-04 | best=True
+[2026-12-17 02:38:28] [INFO] EPOCH 002 | train_loss=0.601741 | val_mse=0.619835 | val_mae=0.403116 | lr=1.00e-04 | best=False
+[2026-12-17 02:38:46] [INFO] EPOCH 003 | train_loss=0.584690 | val_mse=0.592533 | val_mae=0.391771 | lr=1.00e-04 | best=True
+[2026-12-17 02:39:05] [INFO] EPOCH 004 | train_loss=0.572142 | val_mse=0.591885 | val_mae=0.392538 | lr=1.00e-04 | best=True
+[2026-12-17 02:39:23] [INFO] EPOCH 005 | train_loss=0.559939 | val_mse=0.592038 | val_mae=0.393402 | lr=1.00e-04 | best=False
+[2026-12-17 02:39:41] [INFO] EPOCH 006 | train_loss=0.546828 | val_mse=0.592403 | val_mae=0.392984 | lr=1.00e-04 | best=False
+[2026-12-17 02:40:00] [INFO] EPOCH 007 | train_loss=0.534712 | val_mse=0.607630 | val_mae=0.398457 | lr=1.00e-04 | best=False
+[2026-12-17 02:40:18] [INFO] EPOCH 008 | train_loss=0.522496 | val_mse=0.607225 | val_mae=0.399778 | lr=1.00e-04 | best=False
+[2026-12-17 02:40:37] [INFO] EPOCH 009 | train_loss=0.510422 | val_mse=0.614513 | val_mae=0.402117 | lr=1.00e-04 | best=False
+[2026-12-17 02:40:41] [INFO] FINISH run_id=baseline_v1__weather__itransformer__L96_H336__s2026 | test_mse=0.282365 | test_mae=0.299771 | test_rmse=0.531380 | best_ep=4 | elapsed=170.22s

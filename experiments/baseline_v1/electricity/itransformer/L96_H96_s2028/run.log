@@ -1,0 +1,23 @@
+[2026-12-20 16:16:06] [INFO] START run_id=baseline_v1__electricity__itransformer__L96_H96__s2028 | official=True | owner=25DS024 | seed=2028 | git=4cbbf9fbfa03 (dirty=False)
+[2026-12-20 16:16:09] [INFO] DATA dataset=electricity | file=electricity.csv | sha256=7e45845d54c5... | split=custom_70_10_20 | windows=(tr=18221, va=2537, te=5165) | manifest_verified=True
+[2026-12-20 16:18:07] [INFO] EPOCH 001 | train_loss=0.207460 | val_mse=0.154753 | val_mae=0.241436 | lr=1.00e-04 | best=True
+[2026-12-20 16:19:56] [INFO] EPOCH 002 | train_loss=0.176950 | val_mse=0.146614 | val_mae=0.235915 | lr=1.00e-04 | best=True
+[2026-12-20 16:21:45] [INFO] EPOCH 003 | train_loss=0.167705 | val_mse=0.141821 | val_mae=0.231813 | lr=1.00e-04 | best=True
+[2026-12-20 16:23:33] [INFO] EPOCH 004 | train_loss=0.161883 | val_mse=0.138594 | val_mae=0.228919 | lr=1.00e-04 | best=True
+[2026-12-20 16:25:22] [INFO] EPOCH 005 | train_loss=0.157930 | val_mse=0.136198 | val_mae=0.226347 | lr=1.00e-04 | best=True
+[2026-12-20 16:27:10] [INFO] EPOCH 006 | train_loss=0.154649 | val_mse=0.134034 | val_mae=0.224285 | lr=1.00e-04 | best=True
+[2026-12-20 16:28:59] [INFO] EPOCH 007 | train_loss=0.151937 | val_mse=0.132362 | val_mae=0.222976 | lr=1.00e-04 | best=True
+[2026-12-20 16:30:47] [INFO] EPOCH 008 | train_loss=0.149636 | val_mse=0.131684 | val_mae=0.222542 | lr=1.00e-04 | best=True
+[2026-12-20 16:32:36] [INFO] EPOCH 009 | train_loss=0.147393 | val_mse=0.131690 | val_mae=0.221931 | lr=1.00e-04 | best=False
+[2026-12-20 16:34:25] [INFO] EPOCH 010 | train_loss=0.145489 | val_mse=0.129728 | val_mae=0.220326 | lr=1.00e-04 | best=True
+[2026-12-20 16:36:14] [INFO] EPOCH 011 | train_loss=0.143489 | val_mse=0.130081 | val_mae=0.221164 | lr=1.00e-04 | best=False
+[2026-12-20 16:38:02] [INFO] EPOCH 012 | train_loss=0.141444 | val_mse=0.130662 | val_mae=0.222925 | lr=1.00e-04 | best=False
+[2026-12-20 16:39:51] [INFO] EPOCH 013 | train_loss=0.139742 | val_mse=0.128114 | val_mae=0.218533 | lr=1.00e-04 | best=True
+[2026-12-20 16:41:40] [INFO] EPOCH 014 | train_loss=0.137904 | val_mse=0.129154 | val_mae=0.219587 | lr=1.00e-04 | best=False
+[2026-12-20 16:43:29] [INFO] EPOCH 015 | train_loss=0.136574 | val_mse=0.130533 | val_mae=0.222179 | lr=1.00e-04 | best=False
+[2026-12-20 16:45:17] [INFO] EPOCH 016 | train_loss=0.134974 | val_mse=0.128403 | val_mae=0.219241 | lr=1.00e-04 | best=False
+[2026-12-20 16:47:05] [INFO] EPOCH 017 | train_loss=0.133632 | val_mse=0.127004 | val_mae=0.217428 | lr=1.00e-04 | best=True
+[2026-12-20 16:48:54] [INFO] EPOCH 018 | train_loss=0.132375 | val_mse=0.127186 | val_mae=0.218423 | lr=1.00e-04 | best=False
+[2026-12-20 16:50:42] [INFO] EPOCH 019 | train_loss=0.131046 | val_mse=0.128594 | val_mae=0.219725 | lr=1.00e-04 | best=False
+[2026-12-20 16:52:30] [INFO] EPOCH 020 | train_loss=0.130277 | val_mse=0.128514 | val_mae=0.220008 | lr=1.00e-04 | best=False
+[2026-12-20 16:52:43] [INFO] FINISH run_id=baseline_v1__electricity__itransformer__L96_H96__s2028 | test_mse=0.149102 | test_mae=0.240430 | test_rmse=0.386137 | best_ep=17 | elapsed=2197.38s

@@ -1,0 +1,20 @@
+[2026-12-18 03:40:25] [INFO] START run_id=baseline_v1__solar__itransformer__L96_H720__s2027 | official=True | owner=25DS024 | seed=2027 | git=4cbbf9fbfa03 (dirty=False)
+[2026-12-18 03:40:28] [INFO] DATA dataset=solar | file=solar_AL.txt | sha256=230327ef72d2... | split=custom_70_10_20 | windows=(tr=35977, va=4537, te=9793) | manifest_verified=True
+[2026-12-18 03:41:58] [INFO] EPOCH 001 | train_loss=0.311600 | val_mse=0.221724 | val_mae=0.277459 | lr=1.00e-04 | best=True
+[2026-12-18 03:43:29] [INFO] EPOCH 002 | train_loss=0.258655 | val_mse=0.203981 | val_mae=0.268464 | lr=1.00e-04 | best=True
+[2026-12-18 03:45:02] [INFO] EPOCH 003 | train_loss=0.240455 | val_mse=0.200276 | val_mae=0.268930 | lr=1.00e-04 | best=True
+[2026-12-18 03:46:35] [INFO] EPOCH 004 | train_loss=0.230784 | val_mse=0.189743 | val_mae=0.255268 | lr=1.00e-04 | best=True
+[2026-12-18 03:48:08] [INFO] EPOCH 005 | train_loss=0.224361 | val_mse=0.189816 | val_mae=0.253437 | lr=1.00e-04 | best=False
+[2026-12-18 03:49:42] [INFO] EPOCH 006 | train_loss=0.219483 | val_mse=0.187242 | val_mae=0.246339 | lr=1.00e-04 | best=True
+[2026-12-18 03:51:16] [INFO] EPOCH 007 | train_loss=0.215817 | val_mse=0.184684 | val_mae=0.249979 | lr=1.00e-04 | best=True
+[2026-12-18 03:52:49] [INFO] EPOCH 008 | train_loss=0.212869 | val_mse=0.184092 | val_mae=0.244900 | lr=1.00e-04 | best=True
+[2026-12-18 03:54:23] [INFO] EPOCH 009 | train_loss=0.209846 | val_mse=0.184657 | val_mae=0.242412 | lr=1.00e-04 | best=False
+[2026-12-18 03:55:56] [INFO] EPOCH 010 | train_loss=0.207193 | val_mse=0.184095 | val_mae=0.243187 | lr=1.00e-04 | best=False
+[2026-12-18 03:57:30] [INFO] EPOCH 011 | train_loss=0.205078 | val_mse=0.180913 | val_mae=0.239237 | lr=1.00e-04 | best=True
+[2026-12-18 03:59:03] [INFO] EPOCH 012 | train_loss=0.202525 | val_mse=0.179493 | val_mae=0.237365 | lr=1.00e-04 | best=True
+[2026-12-18 04:00:36] [INFO] EPOCH 013 | train_loss=0.200617 | val_mse=0.189836 | val_mae=0.246640 | lr=1.00e-04 | best=False
+[2026-12-18 04:02:09] [INFO] EPOCH 014 | train_loss=0.198436 | val_mse=0.182167 | val_mae=0.239050 | lr=1.00e-04 | best=False
+[2026-12-18 04:03:43] [INFO] EPOCH 015 | train_loss=0.196006 | val_mse=0.183603 | val_mae=0.241119 | lr=1.00e-04 | best=False
+[2026-12-18 04:05:16] [INFO] EPOCH 016 | train_loss=0.194178 | val_mse=0.183206 | val_mae=0.240029 | lr=1.00e-04 | best=False
+[2026-12-18 04:06:49] [INFO] EPOCH 017 | train_loss=0.191785 | val_mse=0.184286 | val_mae=0.240118 | lr=1.00e-04 | best=False
+[2026-12-18 04:07:46] [INFO] FINISH run_id=baseline_v1__solar__itransformer__L96_H720__s2027 | test_mse=0.253640 | test_mae=0.277291 | test_rmse=0.503627 | best_ep=12 | elapsed=1640.97s

@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "run_id": "baseline_v1__metropt3__itransformer__L96_H336__s2027",
+  "status": "completed",
+  "started_at_utc": "2026-12-17T02:15:58Z",
+  "finished_at_utc": "2026-12-17T02:16:27Z",
+  "elapsed_sec": 28.733,
+  "error_message": null,
+  "test_mse": 0.761953547822155,
+  "test_mae": 0.6771955222233456,
+  "test_rmse": 0.872899506141546,
+  "error_quantiles": {
+    "abs_p50": 0.5779542922973633,
+    "abs_p90": 1.3645843625068665,
+    "abs_p95": 1.683719187974929,
+    "abs_p99": 2.554295120239258,
+    "sq_p50": 0.33403116398494603,
+    "sq_p90": 1.8620904823982714,
+    "sq_p95": 2.834910303954954,
+    "sq_p99": 6.524423561278085
+  },
+  "quantiles_exact": false,
+  "per_channel": {
+    "n_channels": 6,
+    "mse_summary": {
+      "min": 0.384903,
+      "p10": 0.405277,
+      "p25": 0.490307,
+      "p50": 0.780506,
+      "p75": 1.008055,
+      "p90": 1.100078,
+      "p95": 1.124203,
+      "p99": 1.143503,
+      "max": 1.148328,
+      "mean": 0.761954,
+      "std": 0.290915
+    },
+    "mae_summary": {
+      "min": 0.431185,
+      "p10": 0.470504,
+      "p25": 0.543349,
+      "p50": 0.691569,
+      "p75": 0.787637,
+      "p90": 0.869513,
+      "p95": 0.902381,
+      "p99": 0.928675,
+      "max": 0.935248,
+      "mean": 0.677196,
+      "std": 0.17132
+    },
+    "worst_5": [
+      {
+        "ch": 5,
+        "name": "Motor_current",
+        "mse": 1.148328,
+        "mae": 0.935248
+      },
+      {
+        "ch": 0,
+        "name": "TP2",
+        "mse": 1.051828,
+        "mae": 0.803778
+      },
+      {
+        "ch": 2,
+        "name": "H1",
+        "mse": 0.876735,
+        "mae": 0.739214
+      },
+      {
+        "ch": 4,
+        "name": "Oil_temperature",
+        "mse": 0.684276,
+        "mae": 0.643925
+      },
+      {
+        "ch": 3,
+        "name": "DV_pressure",
+        "mse": 0.425651,
+        "mae": 0.431185
+      }
+    ],
+    "best_5": [
+      {
+        "ch": 1,
+        "name": "TP3",
+        "mse": 0.384903,
+        "mae": 0.509823
+      },
+      {
+        "ch": 3,
+        "name": "DV_pressure",
+        "mse": 0.425651,
+        "mae": 0.431185
+      },
+      {
+        "ch": 4,
+        "name": "Oil_temperature",
+        "mse": 0.684276,
+        "mae": 0.643925
+      },
+      {
+        "ch": 2,
+        "name": "H1",
+        "mse": 0.876735,
+        "mae": 0.739214
+      },
+      {
+        "ch": 0,
+        "name": "TP2",
+        "mse": 1.051828,
+        "mae": 0.803778
+      }
+    ],
+    "mse_by_channel": {
+      "TP2": 1.051828,
+      "TP3": 0.384903,
+      "H1": 0.876735,
+      "DV_pressure": 0.425651,
+      "Oil_temperature": 0.684276,
+      "Motor_current": 1.148328
+    },
+    "mae_by_channel": {
+      "TP2": 0.803778,
+      "TP3": 0.509823,
+      "H1": 0.739214,
+      "DV_pressure": 0.431185,
+      "Oil_temperature": 0.643925,
+      "Motor_current": 0.935248
+    }
+  },
+  "horizon_profile": {
+    "horizon": 336,
+    "q1_mse": 0.706693,
+    "q2_mse": 0.827968,
+    "q3_mse": 0.749662,
+    "q4_mse": 0.763491,
+    "q1_mae": 0.641079,
+    "q2_mae": 0.714567,
+    "q3_mae": 0.670038,
+    "q4_mae": 0.683099,
+    "degradation_q4_over_q1": 1.0804
+  },
+  "window_error_stats": {
+    "n_windows": 3226,
+    "mse_summary": {
+      "min": 0.312144,
+      "p10": 0.572155,
+      "p25": 0.633468,
+      "p50": 0.72608,
+      "p75": 0.857513,
+      "p90": 1.009582,
+      "p95": 1.134015,
+      "p99": 1.293121,
+      "max": 1.498148,
+      "mean": 0.761954,
+      "std": 0.186086
+    },
+    "worst_5_windows": [
+      {
+        "window_idx": 2471,
+        "mse": 1.498148
+      },
+      {
+        "window_idx": 2470,
+        "mse": 1.485658
+      },
+      {
+        "window_idx": 2473,
+        "mse": 1.476302
+      },
+      {
+        "window_idx": 88,
+        "mse": 1.431408
+      },
+      {
+        "window_idx": 93,
+        "mse": 1.42238
+      }
+    ]
+  },
+  "n_test_samples": 3226,
+  "best_epoch": 5,
+  "best_val_mse": 0.6602599564039686,
+  "epochs_ran": 10,
+  "efficiency": {
+    "params": 6527824,
+    "macs": null,
+    "peak_vram_mb": 143.751953125,
+    "sec_per_epoch": 2.7140379069996925,
+    "ms_per_batch": 2.987682999446406
+  },
+  "extra": {
+    "milestone": "M2_full",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "scheduler": "none",
+    "epochs_ran": 10,
+    "macs_status": "not_reported_incomplete_thop_coverage"
+  }
+}

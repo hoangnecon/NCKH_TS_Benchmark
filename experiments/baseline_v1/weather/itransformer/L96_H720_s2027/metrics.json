@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0",
+  "run_id": "baseline_v1__weather__itransformer__L96_H720__s2027",
+  "status": "completed",
+  "started_at_utc": "2026-12-17T02:49:20Z",
+  "finished_at_utc": "2026-12-17T02:52:17Z",
+  "elapsed_sec": 177.745,
+  "error_message": null,
+  "test_mse": 0.36045633738374205,
+  "test_mae": 0.3516388314808479,
+  "test_rmse": 0.6003801607179755,
+  "error_quantiles": {
+    "abs_p50": 0.17586065828800201,
+    "abs_p90": 0.9214399993419649,
+    "abs_p95": 1.2509627103805525,
+    "abs_p99": 2.1070714974403386,
+    "sq_p50": 0.03092697113348941,
+    "sq_p90": 0.8490516723873202,
+    "sq_p95": 1.5649077027626581,
+    "sq_p99": 4.439750295325471
+  },
+  "quantiles_exact": false,
+  "per_channel": {
+    "n_channels": 21,
+    "mse_summary": {
+      "min": 0.000934,
+      "p10": 0.051243,
+      "p25": 0.075448,
+      "p50": 0.334423,
+      "p75": 0.462359,
+      "p90": 0.755388,
+      "p95": 1.252273,
+      "p99": 1.277724,
+      "max": 1.284087,
+      "mean": 0.360456,
+      "std": 0.352016
+    },
+    "mae_summary": {
+      "min": 0.023071,
+      "p10": 0.047419,
+      "p25": 0.166309,
+      "p50": 0.410612,
+      "p75": 0.466973,
+      "p90": 0.53459,
+      "p95": 0.653171,
+      "p99": 0.807699,
+      "max": 0.846331,
+      "mean": 0.351639,
+      "std": 0.2067
+    },
+    "worst_5": [
+      {
+        "ch": 0,
+        "name": "p (mbar)",
+        "mse": 1.284087,
+        "mae": 0.846331
+      },
+      {
+        "ch": 15,
+        "name": "raining (s)",
+        "mse": 1.252273,
+        "mae": 0.383222
+      },
+      {
+        "ch": 12,
+        "name": "max. wv (m/s)",
+        "mse": 0.755388,
+        "mae": 0.653171
+      },
+      {
+        "ch": 13,
+        "name": "wd (deg)",
+        "mse": 0.504514,
+        "mae": 0.492124
+      },
+      {
+        "ch": 10,
+        "name": "rho (g/m**3)",
+        "mse": 0.493132,
+        "mae": 0.50826
+      }
+    ],
+    "best_5": [
+      {
+        "ch": 11,
+        "name": "wv (m/s)",
+        "mse": 0.000934,
+        "mae": 0.023071
+      },
+      {
+        "ch": 20,
+        "name": "OT",
+        "mse": 0.001859,
+        "mae": 0.031684
+      },
+      {
+        "ch": 18,
+        "name": "max. PAR (�mol/m�/s)",
+        "mse": 0.051243,
+        "mae": 0.136687
+      },
+      {
+        "ch": 14,
+        "name": "rain (mm)",
+        "mse": 0.056234,
+        "mae": 0.047419
+      },
+      {
+        "ch": 17,
+        "name": "PAR (�mol/m�/s)",
+        "mse": 0.068564,
+        "mae": 0.160474
+      }
+    ],
+    "mse_by_channel": {
+      "p (mbar)": 1.284087,
+      "T (degC)": 0.322342,
+      "Tpot (K)": 0.348803,
+      "Tdew (degC)": 0.396521,
+      "rh (%)": 0.462359,
+      "VPmax (mbar)": 0.160252,
+      "VPact (mbar)": 0.334423,
+      "VPdef (mbar)": 0.077389,
+      "sh (g/kg)": 0.335152,
+      "H2OC (mmol/mol)": 0.33603,
+      "rho (g/m**3)": 0.493132,
+      "wv (m/s)": 0.000934,
+      "max. wv (m/s)": 0.755388,
+      "wd (deg)": 0.504514,
+      "rain (mm)": 0.056234,
+      "raining (s)": 1.252273,
+      "SWDR (W/m�)": 0.075448,
+      "PAR (�mol/m�/s)": 0.068564,
+      "max. PAR (�mol/m�/s)": 0.051243,
+      "Tlog (degC)": 0.252638,
+      "OT": 0.001859
+    },
+    "mae_by_channel": {
+      "p (mbar)": 0.846331,
+      "T (degC)": 0.415481,
+      "Tpot (K)": 0.427774,
+      "Tdew (degC)": 0.466973,
+      "rh (%)": 0.53459,
+      "VPmax (mbar)": 0.279618,
+      "VPact (mbar)": 0.411413,
+      "VPdef (mbar)": 0.199406,
+      "sh (g/kg)": 0.410612,
+      "H2OC (mmol/mol)": 0.411336,
+      "rho (g/m**3)": 0.50826,
+      "wv (m/s)": 0.023071,
+      "max. wv (m/s)": 0.653171,
+      "wd (deg)": 0.492124,
+      "rain (mm)": 0.047419,
+      "raining (s)": 0.383222,
+      "SWDR (W/m�)": 0.166309,
+      "PAR (�mol/m�/s)": 0.160474,
+      "max. PAR (�mol/m�/s)": 0.136687,
+      "Tlog (degC)": 0.37846,
+      "OT": 0.031684
+    }
+  },
+  "horizon_profile": {
+    "horizon": 720,
+    "q1_mse": 0.21807,
+    "q2_mse": 0.351708,
+    "q3_mse": 0.41916,
+    "q4_mse": 0.452887,
+    "q1_mae": 0.257418,
+    "q2_mae": 0.352427,
+    "q3_mae": 0.386814,
+    "q4_mae": 0.409897,
+    "degradation_q4_over_q1": 2.0768
+  },
+  "window_error_stats": {
+    "n_windows": 9820,
+    "mse_summary": {
+      "min": 0.106175,
+      "p10": 0.16502,
+      "p25": 0.20566,
+      "p50": 0.292519,
+      "p75": 0.42982,
+      "p90": 0.591021,
+      "p95": 0.812427,
+      "p99": 1.457418,
+      "max": 1.918849,
+      "mean": 0.360456,
+      "std": 0.244997
+    },
+    "worst_5_windows": [
+      {
+        "window_idx": 2046,
+        "mse": 1.918849
+      },
+      {
+        "window_idx": 2015,
+        "mse": 1.891953
+      },
+      {
+        "window_idx": 2016,
+        "mse": 1.890131
+      },
+      {
+        "window_idx": 2017,
+        "mse": 1.884945
+      },
+      {
+        "window_idx": 2045,
+        "mse": 1.870371
+      }
+    ]
+  },
+  "n_test_samples": 9820,
+  "best_epoch": 4,
+  "best_val_mse": 0.7193641873853382,
+  "epochs_ran": 9,
+  "efficiency": {
+    "params": 6724816,
+    "macs": null,
+    "peak_vram_mb": 481.0556640625,
+    "sec_per_epoch": 18.84799805900002,
+    "ms_per_batch": 11.366883000391681
+  },
+  "extra": {
+    "milestone": "M2_full",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "scheduler": "none",
+    "epochs_ran": 9,
+    "macs_status": "not_reported_incomplete_thop_coverage"
+  }
+}

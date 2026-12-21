@@ -1,0 +1,189 @@
+{
+  "schema_version": "1.0",
+  "run_id": "baseline_v1__solar__itransformer__L96_H96__s2028",
+  "status": "completed",
+  "started_at_utc": "2026-12-17T03:37:14Z",
+  "finished_at_utc": "2026-12-17T03:55:54Z",
+  "elapsed_sec": 1120.511,
+  "error_message": null,
+  "test_mse": 0.21108392326025777,
+  "test_mae": 0.24592601225181296,
+  "test_rmse": 0.4594387045735892,
+  "error_quantiles": {
+    "abs_p50": 0.07383090257644653,
+    "abs_p90": 0.7425423085689551,
+    "abs_p95": 1.0891466021537772,
+    "abs_p99": 1.799546738862992,
+    "sq_p50": 0.005451002175252739,
+    "sq_p90": 0.5513690800149134,
+    "sq_p95": 1.1862403209831183,
+    "sq_p99": 3.2383684653524294
+  },
+  "quantiles_exact": false,
+  "per_channel": {
+    "n_channels": 137,
+    "mse_summary": {
+      "min": 0.173307,
+      "p10": 0.187668,
+      "p25": 0.19399,
+      "p50": 0.205204,
+      "p75": 0.218836,
+      "p90": 0.251101,
+      "p95": 0.261026,
+      "p99": 0.27082,
+      "max": 0.283454,
+      "mean": 0.211084,
+      "std": 0.023528
+    },
+    "mae_summary": {
+      "min": 0.225569,
+      "p10": 0.232814,
+      "p25": 0.235824,
+      "p50": 0.24169,
+      "p75": 0.251806,
+      "p90": 0.266119,
+      "p95": 0.271422,
+      "p99": 0.281125,
+      "max": 0.282492,
+      "mean": 0.245926,
+      "std": 0.013268
+    },
+    "worst_5": [
+      {
+        "ch": 76,
+        "name": "ch_76",
+        "mse": 0.283454,
+        "mae": 0.282492
+      },
+      {
+        "ch": 14,
+        "name": "ch_14",
+        "mse": 0.272222,
+        "mae": 0.280613
+      },
+      {
+        "ch": 124,
+        "name": "ch_124",
+        "mse": 0.268326,
+        "mae": 0.268724
+      },
+      {
+        "ch": 104,
+        "name": "ch_104",
+        "mse": 0.268135,
+        "mae": 0.277516
+      },
+      {
+        "ch": 136,
+        "name": "ch_136",
+        "mse": 0.266021,
+        "mae": 0.274956
+      }
+    ],
+    "best_5": [
+      {
+        "ch": 109,
+        "name": "ch_109",
+        "mse": 0.173307,
+        "mae": 0.227913
+      },
+      {
+        "ch": 99,
+        "name": "ch_99",
+        "mse": 0.174406,
+        "mae": 0.229445
+      },
+      {
+        "ch": 114,
+        "name": "ch_114",
+        "mse": 0.176311,
+        "mae": 0.225569
+      },
+      {
+        "ch": 72,
+        "name": "ch_72",
+        "mse": 0.178301,
+        "mae": 0.229833
+      },
+      {
+        "ch": 36,
+        "name": "ch_36",
+        "mse": 0.17994,
+        "mae": 0.229004
+      }
+    ],
+    "mse_by_channel": null,
+    "mae_by_channel": null
+  },
+  "horizon_profile": {
+    "horizon": 96,
+    "q1_mse": 0.135858,
+    "q2_mse": 0.252625,
+    "q3_mse": 0.232125,
+    "q4_mse": 0.223727,
+    "q1_mae": 0.199136,
+    "q2_mae": 0.269613,
+    "q3_mae": 0.261457,
+    "q4_mae": 0.253497,
+    "degradation_q4_over_q1": 1.6468
+  },
+  "window_error_stats": {
+    "n_windows": 10417,
+    "mse_summary": {
+      "min": 0.001642,
+      "p10": 0.013183,
+      "p25": 0.04234,
+      "p50": 0.114541,
+      "p75": 0.276386,
+      "p90": 0.552939,
+      "p95": 0.744521,
+      "p99": 1.183305,
+      "max": 2.692037,
+      "mean": 0.211084,
+      "std": 0.264136
+    },
+    "worst_5_windows": [
+      {
+        "window_idx": 9647,
+        "mse": 2.692037
+      },
+      {
+        "window_idx": 9654,
+        "mse": 2.638914
+      },
+      {
+        "window_idx": 9646,
+        "mse": 2.585587
+      },
+      {
+        "window_idx": 9657,
+        "mse": 2.361546
+      },
+      {
+        "window_idx": 9645,
+        "mse": 2.354443
+      }
+    ]
+  },
+  "n_test_samples": 10417,
+  "best_epoch": 8,
+  "best_val_mse": 0.15655822474651918,
+  "epochs_ran": 13,
+  "efficiency": {
+    "params": 6404704,
+    "macs": null,
+    "peak_vram_mb": 668.2998046875,
+    "sec_per_epoch": 85.15755279950099,
+    "ms_per_batch": 16.26416699946276
+  },
+  "extra": {
+    "milestone": "M2_full",
+    "device": "cuda",
+    "device_name": "Tesla T4",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "scheduler": "none",
+    "epochs_ran": 13,
+    "macs_status": "not_reported_incomplete_thop_coverage"
+  }
+}

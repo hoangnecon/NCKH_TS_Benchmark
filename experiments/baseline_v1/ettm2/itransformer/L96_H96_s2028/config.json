@@ -1,0 +1,70 @@
+{
+  "exp_group": "baseline_v1",
+  "dataset": "ettm2",
+  "model": "itransformer",
+  "seq_len": 96,
+  "pred_len": 96,
+  "seed": 2028,
+  "owner": "25DS024",
+  "is_official": true,
+  "save_checkpoint": false,
+  "baseline_repo_url": "https://github.com/thuml/iTransformer",
+  "baseline_repo_commit": "c2426e68ca13f74aaec08045c5c724d8ad328124",
+  "hyperparams": {
+    "optimizer": "adamw",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "scheduler": "none",
+    "loss": "mse",
+    "precision": "fp32",
+    "max_epochs": 20,
+    "patience": 5,
+    "grad_clip": 1.0,
+    "batch_size": 64,
+    "num_workers": 0,
+    "best_selection": "min_val_mse_sample_weighted",
+    "restore_best_in_memory": true,
+    "model": {
+      "d_model": 512,
+      "n_heads": 8,
+      "e_layers": 2,
+      "d_ff": 2048,
+      "factor": 1,
+      "dropout": 0.1,
+      "embed": "timeF",
+      "freq": "h",
+      "activation": "gelu",
+      "use_norm": true,
+      "class_strategy": "projection"
+    }
+  },
+  "tags": [
+    "M2_full"
+  ],
+  "notes": "STU-002 iTransformer benchmark.",
+  "schema_version": "1.0",
+  "run_id": "baseline_v1__ettm2__itransformer__L96_H96__s2028",
+  "official_seeds_policy": [
+    2026,
+    2027,
+    2028
+  ],
+  "official_horizons_policy": [
+    96,
+    336,
+    720
+  ],
+  "created_at_utc": "2026-12-17T02:07:39Z",
+  "environment": {
+    "git_commit": "963b82735a1f",
+    "git_dirty": false,
+    "python_version": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch_version": "2.14.1+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "gpu_total_mem_mb": 14912.7
+  }
+}
