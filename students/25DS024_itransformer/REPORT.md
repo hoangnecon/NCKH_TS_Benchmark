@@ -144,7 +144,9 @@ Values below are means across the three official seeds. Peak VRAM is reported in
 
 MACs were not reported because the available THOP profiling did not cover all operations in the iTransformer model. No MAC value is inferred or fabricated.
 
-## 5. Implementation Notes and Failure Cases
+## 5. Implementation Notes, Diagnostics, and Failure Cases
+
+### 5.1 Implementation Notes and Failure Cases
 
 - **Upstream adaptation:** the upstream iTransformer implementation is pinned to the specified commit and wrapped by the student model adapter to provide the benchmark interface and map input tensors `[B, L, C]` to forecast tensors `[B, H, C]`. The upstream architecture is not replaced with a different model.
 - **Training and checkpoint handling:** MSE loss, FP32, AdamW, gradient clipping, sample-weighted validation selection, early stopping, and in-memory restoration of the best model state are implemented. No `.pt` checkpoint files are written.
@@ -155,3 +157,13 @@ MACs were not reported because the available THOP profiling did not cover all op
 - **Official run status:** all 72 canonical M2 runs completed successfully. The final canonical audit reported 72 completed runs and zero issues.
 - **Comparison with the iTransformer paper:** the original paper reports ETTh1 results with lookback `L=96` of MSE/MAE `0.386/0.405` for H=96, `0.487/0.458` for H=336, and `0.503/0.491` for H=720 (Table 10, fixed lookback length 96). The present benchmark reports `0.384890/0.402397`, `0.481375/0.454631`, and `0.504333/0.489446`, respectively. These results are close to the paper's reported values. This comparison is indicative only because implementation, environment, and run protocol may differ. The comparison uses the paper's `L=96` setting, not its separate longer-lookback experiments.
   - Paper: [iTransformer — Inverted Transformers Are Effective for Time Series Forecasting](https://proceedings.iclr.cc/paper_files/paper/2024/file/2ea18fdc667e0ef2ad82b2b4d65147ad-Paper-Conference.pdf).
+
+### 5.2 Convergence Summary
+Convergence statistics are aggregated across three canonical seeds for each dataset-horizon pair. The benchmark completed all 72 canonical runs. Across the 24 groups, mean best epoch ranges from 1.00 to 18.33, while mean epochs run ranges from 6.00 to 20.00. The overall averages across dataset-horizon groups are 5.11 for best epoch and 9.81 for epochs run. These values summarize early-stopping behavior and are not individual-run measurements.
+Detailed per-group convergence statistics, including standard deviations across seeds, are provided in `diagnostics/convergence_diagnostics_by_horizon.csv`.
+
+### 5.3 Horizon Profile Diagnostics
+The horizon profile divides each forecast horizon into four consecutive quarters (Q1–Q4) and summarizes forecast errors within each quarter. The `degradation_q4_over_q1` metric compares Q4 MSE with Q1 MSE. Its mean across the 24 dataset-horizon groups is 1.6430, indicating that Q4 error is higher than Q1 error on average. The per-group values are available in the diagnostics CSV.
+
+### 5.4 Error Distribution and Channel Diagnostics
+Error distribution diagnostics include absolute-error and squared-error quantiles (P50, P90, P95, and P99). These quantiles complement aggregate test MSE and MAE by describing the upper tail of the error distribution. Per-channel diagnostics include channel-level MSE and MAE summaries, channel rankings, and individual channel values. The complete 72-run diagnostic records are preserved in `diagnostics/diagnostics_summary.json`; the compact dataset-horizon aggregation is provided in `diagnostics/convergence_diagnostics_by_horizon.csv`.
