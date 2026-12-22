@@ -1,0 +1,21 @@
+[2026-12-17 04:59:25] [INFO] START run_id=baseline_v1__metropt3__samformer__L96_H720__s2028 | official=True | owner=25DS013 | seed=2028 | git=10e4463328ff (dirty=False)
+[2026-12-17 04:59:25] [INFO] DATA dataset=metropt3 | file=metropt3_5min.csv | sha256=fc65fdaeac4f... | split=custom_70_10_20 | windows=(tr=11651, va=1063, te=2842) | manifest_verified=True
+[2026-12-17 04:59:25] [INFO] MODEL samformer | params=82268 | c_in=6 | H=720 | batch_size=64 | device=cuda
+[2026-12-17 04:59:27] [INFO] EPOCH 001 | train_loss=1.246259 | val_mse=0.707058 | val_mae=0.653693 | lr=1.00e-03 | best=True
+[2026-12-17 04:59:28] [INFO] EPOCH 002 | train_loss=1.161482 | val_mse=0.690820 | val_mae=0.642323 | lr=1.00e-03 | best=True
+[2026-12-17 04:59:30] [INFO] EPOCH 003 | train_loss=1.143822 | val_mse=0.691203 | val_mae=0.640696 | lr=1.00e-03 | best=False
+[2026-12-17 04:59:31] [INFO] EPOCH 004 | train_loss=1.137837 | val_mse=0.690136 | val_mae=0.638356 | lr=1.00e-03 | best=True
+[2026-12-17 04:59:33] [INFO] EPOCH 005 | train_loss=1.132718 | val_mse=0.691347 | val_mae=0.642737 | lr=1.00e-03 | best=False
+[2026-12-17 04:59:34] [INFO] EPOCH 006 | train_loss=1.129461 | val_mse=0.690900 | val_mae=0.640628 | lr=1.00e-03 | best=False
+[2026-12-17 04:59:36] [INFO] EPOCH 007 | train_loss=1.127306 | val_mse=0.690162 | val_mae=0.639020 | lr=1.00e-03 | best=False
+[2026-12-17 04:59:38] [INFO] EPOCH 008 | train_loss=1.124565 | val_mse=0.690616 | val_mae=0.639995 | lr=1.00e-03 | best=False
+[2026-12-17 04:59:40] [INFO] EPOCH 009 | train_loss=1.121731 | val_mse=0.688755 | val_mae=0.638313 | lr=1.00e-03 | best=True
+[2026-12-17 04:59:41] [INFO] EPOCH 010 | train_loss=1.120110 | val_mse=0.687264 | val_mae=0.642054 | lr=1.00e-03 | best=True
+[2026-12-17 04:59:43] [INFO] EPOCH 011 | train_loss=1.118843 | val_mse=0.690125 | val_mae=0.639372 | lr=1.00e-03 | best=False
+[2026-12-17 04:59:44] [INFO] EPOCH 012 | train_loss=1.116911 | val_mse=0.689834 | val_mae=0.636751 | lr=1.00e-03 | best=False
+[2026-12-17 04:59:46] [INFO] EPOCH 013 | train_loss=1.115164 | val_mse=0.688740 | val_mae=0.639121 | lr=1.00e-03 | best=False
+[2026-12-17 04:59:47] [INFO] EPOCH 014 | train_loss=1.113765 | val_mse=0.689161 | val_mae=0.638566 | lr=1.00e-03 | best=False
+[2026-12-17 04:59:49] [INFO] EPOCH 015 | train_loss=1.112940 | val_mse=0.688671 | val_mae=0.640223 | lr=1.00e-03 | best=False
+[2026-12-17 04:59:49] [INFO] EARLY STOP at epoch 15 (no val_mse improvement for 5 epochs).
+[2026-12-17 04:59:49] [INFO] Best weights also saved outside Git: /content/drive/MyDrive/04_25DS013_SAMformer/checkpoints/baseline_v1__metropt3__samformer__L96_H720__s2028.pt
+[2026-12-17 04:59:50] [INFO] FINISH run_id=baseline_v1__metropt3__samformer__L96_H720__s2028 | test_mse=0.804805 | test_mae=0.695044 | test_rmse=0.897109 | best_ep=10 | elapsed=24.45s

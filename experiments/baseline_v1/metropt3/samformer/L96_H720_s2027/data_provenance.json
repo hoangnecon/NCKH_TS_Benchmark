@@ -1,0 +1,52 @@
+{
+  "dataset_key": "metropt3",
+  "file_name": "metropt3_5min.csv",
+  "sha256": "fc65fdaeac4f2c0ae207091f499ffb8d7bfe6754b6f3faf12e4837f972c00c1b",
+  "split_type": "custom_70_10_20",
+  "total_rows": 17809,
+  "c_in": 6,
+  "columns": [
+    "TP2",
+    "TP3",
+    "H1",
+    "DV_pressure",
+    "Oil_temperature",
+    "Motor_current"
+  ],
+  "nan_count_before_fill": 18282,
+  "nan_policy": "inf->NaN; train slice [0:train_end]: ffill -> bfill (bounded inside train) -> 0.0; post-train slice [train_end:T]: causal ffill seeded from last imputed train row (fallback train column means); no bfill across/inside val/test; no dropna",
+  "border1s": [
+    0,
+    12370,
+    14152
+  ],
+  "border2s": [
+    12466,
+    14248,
+    17809
+  ],
+  "scaler_fit_slice": [
+    0,
+    12466
+  ],
+  "train_windows": 11651,
+  "val_windows": 1063,
+  "test_windows": 2842,
+  "val_drop_last": false,
+  "test_drop_last": false,
+  "seq_len": 96,
+  "pred_len": 720,
+  "batch_size": 64,
+  "seed": 2027,
+  "scaler": {
+    "type": "StandardScaler",
+    "ddof": 0,
+    "fit_rows": 12466
+  },
+  "train_drop_last": true,
+  "manifest_verified": true,
+  "manifest_nan_count_match": true,
+  "schema_version": "1.0",
+  "run_id": "baseline_v1__metropt3__samformer__L96_H720__s2027",
+  "recorded_at_utc": "2026-12-17T04:59:00Z"
+}

@@ -1,0 +1,18 @@
+[2026-12-17 04:37:42] [INFO] START run_id=baseline_v1__ettm1__samformer__L96_H336__s2026 | official=True | owner=25DS013 | seed=2026 | git=10e4463328ff (dirty=False)
+[2026-12-17 04:37:42] [INFO] DATA dataset=ettm1 | file=ETTm1.csv | sha256=6ce1759b1a18... | split=ett_minute | windows=(tr=34129, va=11185, te=11185) | manifest_verified=True
+[2026-12-17 04:37:42] [INFO] MODEL samformer | params=45022 | c_in=7 | H=336 | batch_size=64 | device=cuda
+[2026-12-17 04:37:47] [INFO] EPOCH 001 | train_loss=0.432605 | val_mse=0.688364 | val_mae=0.546686 | lr=1.00e-03 | best=True
+[2026-12-17 04:37:52] [INFO] EPOCH 002 | train_loss=0.414794 | val_mse=0.682532 | val_mae=0.542528 | lr=1.00e-03 | best=True
+[2026-12-17 04:37:56] [INFO] EPOCH 003 | train_loss=0.411037 | val_mse=0.686460 | val_mae=0.545795 | lr=1.00e-03 | best=False
+[2026-12-17 04:38:01] [INFO] EPOCH 004 | train_loss=0.408855 | val_mse=0.682066 | val_mae=0.542440 | lr=1.00e-03 | best=True
+[2026-12-17 04:38:06] [INFO] EPOCH 005 | train_loss=0.406969 | val_mse=0.683388 | val_mae=0.542002 | lr=1.00e-03 | best=False
+[2026-12-17 04:38:10] [INFO] EPOCH 006 | train_loss=0.405078 | val_mse=0.681053 | val_mae=0.543281 | lr=1.00e-03 | best=True
+[2026-12-17 04:38:16] [INFO] EPOCH 007 | train_loss=0.403469 | val_mse=0.676538 | val_mae=0.539035 | lr=1.00e-03 | best=True
+[2026-12-17 04:38:20] [INFO] EPOCH 008 | train_loss=0.402559 | val_mse=0.678106 | val_mae=0.540578 | lr=1.00e-03 | best=False
+[2026-12-17 04:38:25] [INFO] EPOCH 009 | train_loss=0.402250 | val_mse=0.681351 | val_mae=0.542122 | lr=1.00e-03 | best=False
+[2026-12-17 04:38:30] [INFO] EPOCH 010 | train_loss=0.402009 | val_mse=0.677323 | val_mae=0.539488 | lr=1.00e-03 | best=False
+[2026-12-17 04:38:35] [INFO] EPOCH 011 | train_loss=0.401910 | val_mse=0.680061 | val_mae=0.542341 | lr=1.00e-03 | best=False
+[2026-12-17 04:38:39] [INFO] EPOCH 012 | train_loss=0.401708 | val_mse=0.679387 | val_mae=0.540917 | lr=1.00e-03 | best=False
+[2026-12-17 04:38:39] [INFO] EARLY STOP at epoch 12 (no val_mse improvement for 5 epochs).
+[2026-12-17 04:38:39] [INFO] Best weights also saved outside Git: /content/drive/MyDrive/04_25DS013_SAMformer/checkpoints/baseline_v1__ettm1__samformer__L96_H336__s2026.pt
+[2026-12-17 04:38:41] [INFO] FINISH run_id=baseline_v1__ettm1__samformer__L96_H336__s2026 | test_mse=0.412490 | test_mae=0.406021 | test_rmse=0.642254 | best_ep=7 | elapsed=59.13s

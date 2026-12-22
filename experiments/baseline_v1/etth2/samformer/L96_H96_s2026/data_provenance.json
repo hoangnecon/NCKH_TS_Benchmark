@@ -1,0 +1,53 @@
+{
+  "dataset_key": "etth2",
+  "file_name": "ETTh2.csv",
+  "sha256": "a3dc2c597b9218c7ce1cd55eb77b283fd459a1d09d753063f944967dd6b9218b",
+  "split_type": "ett_hour",
+  "total_rows": 17420,
+  "c_in": 7,
+  "columns": [
+    "HUFL",
+    "HULL",
+    "MUFL",
+    "MULL",
+    "LUFL",
+    "LULL",
+    "OT"
+  ],
+  "nan_count_before_fill": 0,
+  "nan_policy": "inf->NaN; train slice [0:train_end]: ffill -> bfill (bounded inside train) -> 0.0; post-train slice [train_end:T]: causal ffill seeded from last imputed train row (fallback train column means); no bfill across/inside val/test; no dropna",
+  "border1s": [
+    0,
+    8544,
+    11424
+  ],
+  "border2s": [
+    8640,
+    11520,
+    14400
+  ],
+  "scaler_fit_slice": [
+    0,
+    8640
+  ],
+  "train_windows": 8449,
+  "val_windows": 2785,
+  "test_windows": 2785,
+  "val_drop_last": false,
+  "test_drop_last": false,
+  "seq_len": 96,
+  "pred_len": 96,
+  "batch_size": 64,
+  "seed": 2026,
+  "scaler": {
+    "type": "StandardScaler",
+    "ddof": 0,
+    "fit_rows": 8640
+  },
+  "train_drop_last": true,
+  "manifest_verified": true,
+  "manifest_nan_count_match": true,
+  "schema_version": "1.0",
+  "run_id": "baseline_v1__etth2__samformer__L96_H96__s2026",
+  "recorded_at_utc": "2026-12-17T04:32:40Z"
+}
