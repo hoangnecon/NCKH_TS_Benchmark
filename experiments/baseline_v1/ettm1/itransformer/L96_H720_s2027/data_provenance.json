@@ -1,0 +1,64 @@
+{
+  "dataset_key": "ettm1",
+  "canonical_name": "ETTm1",
+  "file_name": "ETTm1.csv",
+  "sha256": "6ce1759b1a18e3328421d5d75fadcb316c449fcd7cec32820c8dafda71986c9e",
+  "manifest_verified": true,
+  "split_type": "ett_minute",
+  "total_rows": 69680,
+  "c_in": 7,
+  "columns": [
+    "HUFL",
+    "HULL",
+    "MUFL",
+    "MULL",
+    "LUFL",
+    "LULL",
+    "OT"
+  ],
+  "nan_count_before_fill": 0,
+  "nan_policy": "train: ffill->bfill(train only)->0; val/test: causal ffill seeded from last train row",
+  "border1s": [
+    0,
+    34464,
+    45984
+  ],
+  "border2s": [
+    34560,
+    46080,
+    57600
+  ],
+  "scaler_fit_slice": [
+    0,
+    34560
+  ],
+  "scaler_mean": [
+    7.9900134819611495,
+    2.0387478002096975,
+    5.109928063464273,
+    0.7562241616995178,
+    2.80470208448802,
+    0.7911860229808587,
+    17.12495024489946
+  ],
+  "scaler_scale": [
+    5.833092669188463,
+    2.0896456935494983,
+    5.519042716237835,
+    1.924161057906986,
+    1.0405540563013658,
+    0.6324420613667575,
+    9.17303527390826
+  ],
+  "train_windows": 33745,
+  "val_windows": 10801,
+  "test_windows": 10801,
+  "batch_size": 64,
+  "seed": 2027,
+  "train_drop_last": true,
+  "val_drop_last": false,
+  "test_drop_last": false,
+  "schema_version": "1.0",
+  "run_id": "baseline_v1__ettm1__itransformer__L96_H720__s2027",
+  "recorded_at_utc": "2026-12-17T02:03:32Z"
+}

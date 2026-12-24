@@ -1,0 +1,61 @@
+{
+  "dataset_key": "metropt3",
+  "canonical_name": "MetroPT-3",
+  "file_name": "metropt3_5min.csv",
+  "sha256": "fc65fdaeac4f2c0ae207091f499ffb8d7bfe6754b6f3faf12e4837f972c00c1b",
+  "manifest_verified": true,
+  "split_type": "custom_70_10_20",
+  "total_rows": 17809,
+  "c_in": 6,
+  "columns": [
+    "TP2",
+    "TP3",
+    "H1",
+    "DV_pressure",
+    "Oil_temperature",
+    "Motor_current"
+  ],
+  "nan_count_before_fill": 18282,
+  "nan_policy": "train: ffill->bfill(train only)->0; val/test: causal ffill seeded from last train row",
+  "border1s": [
+    0,
+    12370,
+    14152
+  ],
+  "border2s": [
+    12466,
+    14248,
+    17809
+  ],
+  "scaler_fit_slice": [
+    0,
+    12466
+  ],
+  "scaler_mean": [
+    1.042522039085618,
+    9.000813211103658,
+    7.819096954280297,
+    -0.017593708425193897,
+    66.31113678301315,
+    2.2152797046046517
+  ],
+  "scaler_scale": [
+    1.81597893847672,
+    0.7557326415185096,
+    2.085130359005657,
+    0.0038279993759732537,
+    4.542905123693686,
+    1.7465745732229958
+  ],
+  "train_windows": 11651,
+  "val_windows": 1063,
+  "test_windows": 2842,
+  "batch_size": 64,
+  "seed": 2027,
+  "train_drop_last": true,
+  "val_drop_last": false,
+  "test_drop_last": false,
+  "schema_version": "1.0",
+  "run_id": "baseline_v1__metropt3__itransformer__L96_H720__s2027",
+  "recorded_at_utc": "2026-12-17T02:17:46Z"
+}

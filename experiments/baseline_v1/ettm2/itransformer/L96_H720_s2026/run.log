@@ -1,0 +1,9 @@
+[2026-12-17 02:11:26] [INFO] START run_id=baseline_v1__ettm2__itransformer__L96_H720__s2026 | official=True | owner=25DS024 | seed=2026 | git=963b82735a1f (dirty=False)
+[2026-12-17 02:11:27] [INFO] DATA dataset=ettm2 | file=ETTm2.csv | sha256=db973ca252c6... | split=ett_minute | windows=(tr=33745, va=10801, te=10801) | manifest_verified=True
+[2026-12-17 02:11:36] [INFO] EPOCH 001 | train_loss=0.573219 | val_mse=0.296894 | val_mae=0.373589 | lr=1.00e-04 | best=True
+[2026-12-17 02:11:44] [INFO] EPOCH 002 | train_loss=0.536192 | val_mse=0.301239 | val_mae=0.377731 | lr=1.00e-04 | best=False
+[2026-12-17 02:11:53] [INFO] EPOCH 003 | train_loss=0.506462 | val_mse=0.309676 | val_mae=0.385030 | lr=1.00e-04 | best=False
+[2026-12-17 02:12:02] [INFO] EPOCH 004 | train_loss=0.482204 | val_mse=0.304800 | val_mae=0.380831 | lr=1.00e-04 | best=False
+[2026-12-17 02:12:11] [INFO] EPOCH 005 | train_loss=0.459615 | val_mse=0.306521 | val_mae=0.380789 | lr=1.00e-04 | best=False
+[2026-12-17 02:12:19] [INFO] EPOCH 006 | train_loss=0.438507 | val_mse=0.311028 | val_mae=0.384188 | lr=1.00e-04 | best=False
+[2026-12-17 02:12:22] [INFO] FINISH run_id=baseline_v1__ettm2__itransformer__L96_H720__s2026 | test_mse=0.411447 | test_mae=0.404813 | test_rmse=0.641442 | best_ep=1 | elapsed=56.10s

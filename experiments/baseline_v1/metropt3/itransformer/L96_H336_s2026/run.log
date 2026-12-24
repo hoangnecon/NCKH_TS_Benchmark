@@ -1,0 +1,13 @@
+[2026-12-17 02:15:29] [INFO] START run_id=baseline_v1__metropt3__itransformer__L96_H336__s2026 | official=True | owner=25DS024 | seed=2026 | git=963b82735a1f (dirty=False)
+[2026-12-17 02:15:29] [INFO] DATA dataset=metropt3 | file=metropt3_5min.csv | sha256=fc65fdaeac4f... | split=custom_70_10_20 | windows=(tr=12035, va=1447, te=3226) | manifest_verified=True
+[2026-12-17 02:15:32] [INFO] EPOCH 001 | train_loss=1.121973 | val_mse=0.662233 | val_mae=0.639844 | lr=1.00e-04 | best=True
+[2026-12-17 02:15:35] [INFO] EPOCH 002 | train_loss=1.047465 | val_mse=0.667334 | val_mae=0.637176 | lr=1.00e-04 | best=False
+[2026-12-17 02:15:38] [INFO] EPOCH 003 | train_loss=1.022149 | val_mse=0.670292 | val_mae=0.637955 | lr=1.00e-04 | best=False
+[2026-12-17 02:15:40] [INFO] EPOCH 004 | train_loss=0.993177 | val_mse=0.673832 | val_mae=0.643298 | lr=1.00e-04 | best=False
+[2026-12-17 02:15:43] [INFO] EPOCH 005 | train_loss=0.973415 | val_mse=0.659053 | val_mae=0.638631 | lr=1.00e-04 | best=True
+[2026-12-17 02:15:46] [INFO] EPOCH 006 | train_loss=0.955628 | val_mse=0.663416 | val_mae=0.640287 | lr=1.00e-04 | best=False
+[2026-12-17 02:15:49] [INFO] EPOCH 007 | train_loss=0.942673 | val_mse=0.669942 | val_mae=0.644078 | lr=1.00e-04 | best=False
+[2026-12-17 02:15:52] [INFO] EPOCH 008 | train_loss=0.929077 | val_mse=0.670901 | val_mae=0.643235 | lr=1.00e-04 | best=False
+[2026-12-17 02:15:55] [INFO] EPOCH 009 | train_loss=0.917556 | val_mse=0.671197 | val_mae=0.644823 | lr=1.00e-04 | best=False
+[2026-12-17 02:15:57] [INFO] EPOCH 010 | train_loss=0.906117 | val_mse=0.677523 | val_mae=0.646610 | lr=1.00e-04 | best=False
+[2026-12-17 02:15:58] [INFO] FINISH run_id=baseline_v1__metropt3__itransformer__L96_H336__s2026 | test_mse=0.766814 | test_mae=0.678733 | test_rmse=0.875679 | best_ep=5 | elapsed=29.01s
